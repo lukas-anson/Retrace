@@ -5,7 +5,6 @@ import { SessionPage } from './pages/SessionPage';
 import { StartPage } from './pages/StartPage';
 import { VisualizePage } from './pages/VisualizePage';
 
-// Shared by the browser router in main.tsx and memory routers in tests.
 export const routes: RouteObject[] = [
   {
     element: <AppLayout />,

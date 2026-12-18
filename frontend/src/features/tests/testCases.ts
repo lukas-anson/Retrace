@@ -5,7 +5,6 @@ export function outcomeOf(test: TestCase): TestOutcome {
   return test.got === test.expected ? 'pass' : 'fail';
 }
 
-/** Shows an input the way Python would print the string literal. */
 export function formatInput(input: string): string {
   return JSON.stringify(input);
 }

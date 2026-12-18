@@ -27,7 +27,6 @@ export interface TestCase {
   input: string;
   /** Empty when the user gave no expected output. */
   expected: string;
-  /** What the pasted code returned, as run in the sandbox. */
   got: string;
   visualization: VisualizationStatus;
 }

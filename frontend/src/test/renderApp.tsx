@@ -5,7 +5,6 @@ import { ApiContext, type RetraceApi } from '../api/client';
 import { createMockApi } from '../api/mock/mockApi';
 import { routes } from '../routes';
 
-/** Renders the whole app at a path, with a fresh mock backend unless one is passed in. */
 export function renderApp(path: string, api: RetraceApi = createMockApi()) {
   const router = createMemoryRouter(routes, { initialEntries: [path] });
   const user = userEvent.setup();

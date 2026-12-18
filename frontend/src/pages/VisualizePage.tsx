@@ -53,7 +53,6 @@ export function VisualizePage() {
     if (picked.visualization === 'ready') navigate(`/attempts/${attemptId}/tests/${picked.id}/visualize`);
   };
 
-  // A new test builds in the background; you keep stepping through the current trace meanwhile.
   const addAndBuild = async (input: string, expected: string) => {
     const withTest = await api.addTest(attemptId, input, expected);
     const added = withTest.tests.at(-1);

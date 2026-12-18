@@ -6,7 +6,6 @@ interface CodeViewProps {
   /** Line to highlight, 1-based. */
   highlightedLine?: number;
   tone?: 'current' | 'mistake';
-  /** Rendered under the highlighted line. */
   annotation?: ReactNode;
 }
 

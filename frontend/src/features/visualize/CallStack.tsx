@@ -28,7 +28,6 @@ export function CallStack({ functionName, input, step, previousStep }: CallStack
         </div>
         <dl className={styles.variables}>
           {step.variables.map((variable) => {
-            // Outline what the last line changed, so the eye goes straight to it.
             const isChanged = previousStep !== null && previousValue(variable.name) !== variable.value;
             return (
               <div key={variable.name} className={styles.variable} data-changed={isChanged}>

@@ -35,7 +35,6 @@ export function useAttempt(attemptId: string) {
     return () => clearInterval(timer);
   }, [api, attemptId, isAnyBuilding]);
 
-  /** Runs a mutation and adopts the attempt it returns. */
   const update = useCallback((mutation: Promise<Attempt>) => mutation.then(setAttempt, setError), []);
 
   return { attempt, error, update };

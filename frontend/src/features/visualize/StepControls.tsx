@@ -17,7 +17,6 @@ export function StepControls({ steps, index, isFirst, isLast, onPrev, onNext }: 
         ← Prev
       </button>
       <div className={styles.middle}>
-        {/* One segment per step; bug steps are pre-marked so you can see where trouble is ahead. */}
         <div aria-hidden="true" className={styles.timeline}>
           {steps.map((step, stepIndex) => (
             <span
