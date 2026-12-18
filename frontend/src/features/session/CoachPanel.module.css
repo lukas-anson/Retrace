@@ -100,26 +100,6 @@
   color: var(--accent-text);
 }
 
-.citations {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin-top: 10px;
-  font-size: 12px;
-}
-
-.citationsLabel {
-  color: var(--text-muted);
-}
-
-.citation {
-  padding: 2px 8px;
-  border: 1px solid var(--border-control);
-  border-radius: 4px;
-  text-decoration: none;
-}
-
 .composer {
   display: flex;
   flex-direction: column;

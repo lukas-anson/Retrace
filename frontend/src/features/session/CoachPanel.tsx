@@ -1,5 +1,4 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Link } from 'react-router';
 import { useApi } from '../../api/client';
 import type { CoachState, ThreadItem } from '../../api/types';
 import styles from './CoachPanel.module.css';
@@ -22,16 +21,6 @@ function ThreadEntry({ item }: { item: ThreadItem }) {
         <div className={styles.hint}>
           <div className={styles.hintLabel}>{item.hint.label}</div>
           <p className={styles.text}>{item.hint.text}</p>
-          {item.hint.citations.length > 0 && (
-            <div className={styles.citations}>
-              <span className={styles.citationsLabel}>same mistake before:</span>
-              {item.hint.citations.map((citation) => (
-                <Link key={citation.problemTitle} to="/progress" className={styles.citation}>
-                  {citation.problemTitle} · {citation.date}
-                </Link>
-              ))}
-            </div>
-          )}
         </div>
       );
   }

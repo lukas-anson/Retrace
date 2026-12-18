@@ -42,16 +42,10 @@ export interface Attempt {
   tests: TestCase[];
 }
 
-export interface PastMistake {
-  problemTitle: string;
-  date: string;
-}
-
 export interface Hint {
   level: 1 | 2 | 3;
   label: string;
   text: string;
-  citations: PastMistake[];
 }
 
 export type ThreadItem = { kind: 'coach'; text: string } | { kind: 'me'; text: string } | { kind: 'hint'; hint: Hint };

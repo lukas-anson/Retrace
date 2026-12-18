@@ -10,22 +10,16 @@ const HINTS: Hint[] = [
     level: 1,
     label: 'hint 1 · pattern',
     text: 'This is a variable-size window. Can its left edge ever move left?',
-    citations: [
-      { problemTitle: 'Permutation in String', date: 'Dec 9' },
-      { problemTitle: 'Minimum Window Substring', date: 'Dec 3' },
-    ],
   },
   {
     level: 2,
     label: 'hint 2 · the bug',
     text: 'Trace "abba" through line 6. When the last a arrives, left is 2, and the line sets it to 1.',
-    citations: [],
   },
   {
     level: 3,
     label: 'hint 3 · the fix, in words',
     text: 'Left should only move forward. On a repeat, keep the larger of where left is now and one past the repeat’s last position.',
-    citations: [],
   },
 ];
 
