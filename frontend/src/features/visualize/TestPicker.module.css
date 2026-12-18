@@ -1,0 +1,64 @@
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.row {
+  width: 100%;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-align: left;
+}
+
+.row[aria-pressed='true'] {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+
+.row:disabled {
+  opacity: 1;
+}
+
+.icon {
+  width: 12px;
+  color: var(--text-faint);
+}
+
+.icon[data-outcome='pass'] {
+  color: var(--accent-text);
+}
+
+.icon[data-outcome='fail'] {
+  color: var(--mistake);
+}
+
+.outcome {
+  margin-left: auto;
+  color: var(--text-muted);
+}
+
+.outcome[data-outcome='fail'] {
+  color: var(--mistake-text);
+}
+
+.building {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+}

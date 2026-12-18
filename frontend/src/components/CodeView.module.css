@@ -1,0 +1,25 @@
+.code :global(.cm-editor) {
+  overflow-x: auto;
+}
+
+.current {
+  background: var(--accent-bg);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.mistake {
+  background: var(--mistake-bg);
+  box-shadow: inset 3px 0 0 var(--mistake);
+}
+
+.annotation {
+  margin: 4px 16px 6px 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--mistake-bg);
+  color: var(--mistake-text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: normal;
+}

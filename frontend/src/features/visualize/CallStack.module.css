@@ -1,0 +1,93 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.heading {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.frame {
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: inset 4px 0 0 var(--text-faint);
+}
+
+.frame[data-state='running'] {
+  border-color: var(--accent-border);
+  background: #161d2c;
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+.frame[data-state='wrong'] {
+  border-color: var(--mistake-border);
+  background: var(--mistake-bg);
+  box-shadow: inset 4px 0 0 var(--mistake);
+}
+
+.frameHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.call {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.status {
+  font-size: 13px;
+  color: var(--accent-text);
+}
+
+.frame[data-state='returned'] .status {
+  color: var(--text);
+}
+
+.frame[data-state='wrong'] .status {
+  color: var(--mistake-text);
+}
+
+.variables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 10px 0 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.variable {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  color: #c9cdd4;
+}
+
+.variable dt {
+  color: var(--text-muted);
+}
+
+.variable dd {
+  margin: 0;
+}
+
+.variable[data-changed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: #fff;
+}
