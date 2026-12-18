@@ -1,7 +1,7 @@
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
 import { bracketMatching, indentOnInput } from '@codemirror/language';
 import { Prec } from '@codemirror/state';
-import { EditorView, keymap, placeholder as placeholderText } from '@codemirror/view';
+import { drawSelection, EditorView, keymap, placeholder as placeholderText } from '@codemirror/view';
 import { useEffect, useRef } from 'react';
 import { pythonBase } from './code/pythonSetup';
 import { useEditorView, useSyncedDoc } from './code/useEditorView';
@@ -25,6 +25,8 @@ export function CodeEditor({ value, onChange, onSubmit, ariaLabel, placeholder }
   const { containerRef, view } = useEditorView(value, () => [
     pythonBase,
     history(),
+    // CodeMirror's own cursor: the browser caret would stretch to the multi-line placeholder.
+    drawSelection(),
     indentOnInput(),
     bracketMatching(),
     Prec.high(
