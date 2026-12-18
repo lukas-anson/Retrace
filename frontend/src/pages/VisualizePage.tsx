@@ -135,7 +135,10 @@ export function VisualizePage() {
                     <span data-outcome={outcome}>{outcome === 'fail' ? '✗ fails' : '✓ passes'}</span>
                   )}
                 </div>
-                {step.isBug && <div className={styles.bugLabel}>Where it goes wrong</div>}
+                {/* Always rendered so the visual below doesn't jump when a bug step adds the label. */}
+                <div className={styles.bugLabel} data-visible={step.isBug}>
+                  Where it goes wrong
+                </div>
                 <p aria-live="polite" className={styles.note} data-bug={step.isBug}>
                   {step.note}
                 </p>

@@ -32,11 +32,14 @@ describe('Visualize page', () => {
     const { api } = await apiWithBuiltTrace();
     const { user } = renderApp('/attempts/sample/tests/t1/visualize', api);
     await screen.findByText('step 1 of 22');
+    // The label keeps its space on every step (so the visual doesn't jump) and only shows on bug steps.
+    const bugLabel = within(stage()).getByText('Where it goes wrong');
+    expect(bugLabel).toHaveAttribute('data-visible', 'false');
 
     await user.keyboard('{ArrowRight>17/}');
 
     expect(screen.getByText('step 18 of 22')).toBeInTheDocument();
-    expect(within(stage()).getByText('Where it goes wrong')).toBeInTheDocument();
+    expect(bugLabel).toHaveAttribute('data-visible', 'true');
     expect(within(stage()).getByText(/left moves back from 2 to 1/)).toBeInTheDocument();
     const changed = screen.getByText('(changed)').closest('div')!;
     expect(within(changed).getByText('left')).toBeInTheDocument();
