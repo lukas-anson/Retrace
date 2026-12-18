@@ -1,43 +1,19 @@
-.code {
-  padding: 10px 0;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.85;
+.code :global(.cm-editor) {
   overflow-x: auto;
-}
-
-.line {
-  display: flex;
-  color: var(--text-muted);
 }
 
 .current {
   background: var(--accent-bg);
   box-shadow: inset 3px 0 0 var(--accent);
-  color: #fff;
 }
 
 .mistake {
   background: var(--mistake-bg);
   box-shadow: inset 3px 0 0 var(--mistake);
-  color: var(--mistake-text);
-}
-
-.gutter {
-  flex: none;
-  width: 44px;
-  padding-right: 14px;
-  text-align: right;
-  color: var(--text-gutter);
-}
-
-.text {
-  white-space: pre;
-  padding-right: 16px;
 }
 
 .annotation {
-  margin: 4px 16px 6px 58px;
+  margin: 4px 16px 6px 8px;
   padding: 8px 12px;
   border-radius: 6px;
   background: var(--mistake-bg);
@@ -45,4 +21,5 @@
   font-family: var(--font-sans);
   font-size: 13px;
   line-height: 1.45;
+  white-space: normal;
 }

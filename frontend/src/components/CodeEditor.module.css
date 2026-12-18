@@ -1,5 +1,4 @@
 .editor {
-  display: grid;
   background: var(--panel);
 }
 
@@ -9,41 +8,12 @@
   outline-offset: -2px;
 }
 
-.highlight,
-.input {
-  grid-area: 1 / 1;
-  margin: 0;
-  padding: 16px 20px;
-  border: 0;
-  font-family: var(--font-mono);
+.editor :global(.cm-editor) {
+  min-height: 260px;
+  max-height: 60vh;
   font-size: 14px;
-  line-height: 1.7;
-  tab-size: 4;
-  white-space: pre;
-  overflow: auto;
 }
 
-.highlight {
-  overflow: hidden;
-  color: var(--text);
-  pointer-events: none;
-}
-
-.input {
-  resize: vertical;
-  background: transparent;
-  color: transparent;
-  caret-color: var(--text);
-}
-
-.input:focus-visible {
-  outline: none;
-}
-
-.input::placeholder {
-  color: var(--text-faint);
-}
-
-.input::selection {
-  background: rgba(122, 162, 255, 0.35);
+.editor :global(.cm-scroller) {
+  min-height: 260px;
 }

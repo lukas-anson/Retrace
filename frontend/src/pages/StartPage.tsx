@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { useApi } from '../api/client';
 import { CodeEditor } from '../components/CodeEditor';
@@ -28,11 +28,6 @@ export function StartPage() {
     navigate(`/attempts/${id}`);
   };
 
-  // ⌘↵ / Ctrl+↵ submits from the code box; plain Enter must still insert newlines.
-  const onCodeKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
-    if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) submit();
-  };
-
   return (
     <main className={styles.page}>
       <div>
@@ -48,15 +43,12 @@ export function StartPage() {
             <span>solution.py</span>
             <span>Python 3</span>
           </div>
-          <label htmlFor="code" className="visually-hidden">
-            Your code
-          </label>
           <CodeEditor
-            id="code"
+            ariaLabel="Your code"
             placeholder={CODE_PLACEHOLDER}
             value={code}
             onChange={setCode}
-            onKeyDown={onCodeKeyDown}
+            onSubmit={submit}
           />
           <div className={styles.failingTest}>
             <span className={styles.failingLabel}>

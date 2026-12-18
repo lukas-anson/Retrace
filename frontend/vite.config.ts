@@ -4,6 +4,14 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [react()],
+  build: {
+    rolldownOptions: {
+      output: {
+        // CodeMirror changes far less often than app code, so it caches as its own file.
+        advancedChunks: { groups: [{ name: 'codemirror', test: /node_modules[\\/](@codemirror|@lezer|@replit)/ }] },
+      },
+    },
+  },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
