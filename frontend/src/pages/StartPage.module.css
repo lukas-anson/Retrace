@@ -89,6 +89,21 @@
   font-weight: 600;
 }
 
+.arrow {
+  display: inline-block;
+  transition: transform 150ms ease;
+}
+
+.submit:not(:disabled):hover .arrow {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    transition: none;
+  }
+}
+
 .submit:disabled {
   background: var(--accent-bg);
   color: var(--accent-text);

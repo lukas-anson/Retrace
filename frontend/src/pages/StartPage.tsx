@@ -68,7 +68,10 @@ export function StartPage() {
             onChange={(event) => setFailingExpected(event.target.value)}
           />
           <button type="submit" className={styles.submit} disabled={isCodeEmpty || isSubmitting}>
-            Get help
+            Get help{' '}
+            <span aria-hidden="true" className={styles.arrow}>
+              →
+            </span>
           </button>
         </div>
       </form>
