@@ -1,0 +1,33 @@
+/* No amber or orange here: those colours mean "mistake" everywhere else in the app. */
+.keyword {
+  color: #c4a7ff;
+}
+
+.builtin {
+  color: #7fc8e8;
+}
+
+.self {
+  color: #e6a3c9;
+}
+
+.definition {
+  color: #8fb8ff;
+}
+
+.decorator {
+  color: #7fc8e8;
+}
+
+.string {
+  color: #a8d8a0;
+}
+
+.number {
+  color: #f0b8d8;
+}
+
+.comment {
+  color: #6b7383;
+  font-style: italic;
+}

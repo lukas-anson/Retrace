@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { tokenizePythonLines } from './highlightPython';
+import { PythonTokens } from './PythonTokens';
 import styles from './CodeView.module.css';
 
 interface CodeViewProps {
@@ -12,7 +14,7 @@ interface CodeViewProps {
 export function CodeView({ code, highlightedLine, tone = 'current', annotation }: CodeViewProps) {
   return (
     <div className={styles.code}>
-      {code.split('\n').map((text, index) => {
+      {tokenizePythonLines(code).map((tokens, index) => {
         const lineNumber = index + 1;
         const isHighlighted = lineNumber === highlightedLine;
         const lineClass = isHighlighted ? `${styles.line} ${styles[tone]}` : styles.line;
@@ -22,7 +24,9 @@ export function CodeView({ code, highlightedLine, tone = 'current', annotation }
               <span aria-hidden="true" className={styles.gutter}>
                 {lineNumber}
               </span>
-              <span className={styles.text}>{text}</span>
+              <span className={styles.text}>
+                <PythonTokens tokens={tokens} />
+              </span>
             </div>
             {isHighlighted && annotation && <div className={styles.annotation}>{annotation}</div>}
           </div>

@@ -44,19 +44,6 @@
   color: var(--text-muted);
 }
 
-.code {
-  display: block;
-  width: 100%;
-  padding: 16px 20px;
-  border: 0;
-  resize: vertical;
-  background: var(--panel);
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 14px;
-  line-height: 1.7;
-}
-
 .failingTest {
   display: flex;
   flex-wrap: wrap;
@@ -102,11 +89,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 16px;
-}
-
-.note {
-  font-size: 13px;
-  color: var(--text-muted);
 }
 
 .submit {

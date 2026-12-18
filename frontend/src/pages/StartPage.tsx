@@ -1,6 +1,7 @@
 import { useState, type FormEvent, type KeyboardEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { useApi } from '../api/client';
+import { CodeEditor } from '../components/CodeEditor';
 import { parseInput } from '../features/tests/testCases';
 import styles from './StartPage.module.css';
 
@@ -50,14 +51,11 @@ export function StartPage() {
           <label htmlFor="code" className="visually-hidden">
             Your code
           </label>
-          <textarea
+          <CodeEditor
             id="code"
-            rows={10}
-            spellCheck={false}
-            className={styles.code}
             placeholder={CODE_PLACEHOLDER}
             value={code}
-            onChange={(event) => setCode(event.target.value)}
+            onChange={setCode}
             onKeyDown={onCodeKeyDown}
           />
           <div className={styles.failingTest}>
@@ -82,7 +80,6 @@ export function StartPage() {
         </div>
 
         <div className={styles.footer}>
-          <span className={styles.note}>Pasted code is treated as data. Instructions inside it are ignored.</span>
           <button type="submit" className={styles.submit} disabled={isCodeEmpty || isSubmitting}>
             Get help
           </button>
