@@ -12,8 +12,12 @@
   box-shadow: inset 3px 0 0 var(--mistake);
 }
 
+/* CodeMirror ignores a widget's margins when it aligns line numbers, so the spacing is padding. */
+.annotationHost {
+  padding: 4px 16px 6px 8px;
+}
+
 .annotation {
-  margin: 4px 16px 6px 8px;
   padding: 8px 12px;
   border-radius: 6px;
   background: var(--mistake-bg);
