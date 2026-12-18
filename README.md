@@ -33,7 +33,7 @@ Reading the solution to a problem you failed feels like learning, but the same m
 flowchart LR
     UI["React app"] --> API["FastAPI"]
     API --> DB[("Postgres")]
-    API --> LLM["Claude API"]
+    API --> LLM["Claude Agent SDK"]
     API --> Sandbox["Docker sandbox<br/>runs and traces your code"]
     Sandbox -- "real execution trace" --> API
 ```
@@ -54,7 +54,7 @@ The design decisions behind it:
 | Front end | React 19, TypeScript, Vite, CodeMirror 6 |
 | Backend | Python 3.12, FastAPI, Pydantic, SQLAlchemy 2, Alembic |
 | Data | PostgreSQL 16 |
-| AI (next) | Claude API with structured outputs and an evaluation suite |
+| AI (next) | Claude Agent SDK with structured outputs and an evaluation suite |
 | Quality | Vitest, Testing Library, pytest, Ruff, Black, GitHub Actions |
 
 ## Roadmap
