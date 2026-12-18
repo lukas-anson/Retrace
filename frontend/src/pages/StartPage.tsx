@@ -37,41 +37,36 @@ export function StartPage() {
         </p>
       </div>
 
-      <form onSubmit={submit} className={styles.form}>
-        <div className={styles.editor}>
-          <div className={styles.editorHeader}>
-            <span>solution.py</span>
-            <span>Python 3</span>
-          </div>
-          <CodeEditor
-            ariaLabel="Your code"
-            placeholder={CODE_PLACEHOLDER}
-            value={code}
-            onChange={setCode}
-            onSubmit={submit}
-          />
-          <div className={styles.failingTest}>
-            <span className={styles.failingLabel}>
-              failing test <span className={styles.optional}>(optional)</span>
-            </span>
-            <input
-              aria-label="Failing test input"
-              className={`${styles.field} ${styles.inputField}`}
-              placeholder="input"
-              value={failingInput}
-              onChange={(event) => setFailingInput(event.target.value)}
-            />
-            <input
-              aria-label="Expected output"
-              className={`${styles.field} ${styles.expectedField}`}
-              placeholder="expected"
-              value={failingExpected}
-              onChange={(event) => setFailingExpected(event.target.value)}
-            />
-          </div>
+      <form onSubmit={submit} className={styles.card}>
+        <div className={styles.editorHeader}>
+          <span>solution.py</span>
+          <span>Python 3</span>
         </div>
-
-        <div className={styles.footer}>
+        <CodeEditor
+          ariaLabel="Your code"
+          placeholder={CODE_PLACEHOLDER}
+          value={code}
+          onChange={setCode}
+          onSubmit={submit}
+        />
+        <div className={styles.failingTest}>
+          <span className={styles.failingLabel}>
+            failing test <span className={styles.optional}>(optional)</span>
+          </span>
+          <input
+            aria-label="Failing test input"
+            className={`${styles.field} ${styles.inputField}`}
+            placeholder="input"
+            value={failingInput}
+            onChange={(event) => setFailingInput(event.target.value)}
+          />
+          <input
+            aria-label="Expected output"
+            className={`${styles.field} ${styles.expectedField}`}
+            placeholder="expected"
+            value={failingExpected}
+            onChange={(event) => setFailingExpected(event.target.value)}
+          />
           <button type="submit" className={styles.submit} disabled={isCodeEmpty || isSubmitting}>
             Get help
           </button>
