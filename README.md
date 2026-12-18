@@ -1,4 +1,4 @@
-# Retrace
+# <img src="frontend/public/favicon.svg" width="32" alt=""> Retrace
 
 **An AI coach that turns failed LeetCode attempts into lessons, without giving away the answer.**
 
