@@ -8,7 +8,7 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         // CodeMirror changes far less often than app code, so it caches as its own file.
-        advancedChunks: { groups: [{ name: 'codemirror', test: /node_modules[\\/](@codemirror|@lezer|@replit)/ }] },
+        codeSplitting: { groups: [{ name: 'codemirror', test: /node_modules[\\/](@codemirror|@lezer|@replit)/ }] },
       },
     },
   },
