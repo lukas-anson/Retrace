@@ -2,10 +2,8 @@
   background: var(--panel);
 }
 
-/* Inset so the ring sits inside the panel and isn't clipped by its rounded, overflow-hidden frame. */
 .editor:focus-within {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
+  box-shadow: inset 0 0 0 1px var(--focus-faint);
 }
 
 .editor :global(.cm-editor) {

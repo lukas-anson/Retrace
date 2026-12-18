@@ -18,6 +18,7 @@
   --accent-hover: #c6d6ff;
   --accent-bg: #1e2a44;
   --accent-border: #33405e;
+  --focus-faint: #3d4a68;
   --mistake: #f5a524;
   --mistake-bg: #2b2111;
   --mistake-row: #1d1913;
@@ -67,6 +68,14 @@ textarea::placeholder {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* Text fields show focus with the caret plus a faint border tint, not the full ring.
+   Buttons and links keep the ring, which only appears for keyboard focus. */
+input:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: var(--focus-faint);
 }
 
 .visually-hidden {
