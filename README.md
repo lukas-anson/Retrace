@@ -1,14 +1,94 @@
-# retrace
+# Retrace
 
-## Local development
+**An AI coach that turns failed LeetCode attempts into lessons, without giving away the answer.**
 
-Requires Docker.
+[![Frontend](https://github.com/lukas-anson/Retrace/actions/workflows/frontend.yml/badge.svg)](https://github.com/lukas-anson/Retrace/actions/workflows/frontend.yml)
+[![Backend](https://github.com/lukas-anson/Retrace/actions/workflows/backend.yml/badge.svg)](https://github.com/lukas-anson/Retrace/actions/workflows/backend.yml)
+
+![Stepping through a failing test: the bug line is highlighted next to the call stack and a drawing of the sliding window](docs/images/visualize.png)
+
+Reading the solution to a problem you failed feels like learning, but the same mistake tends to come back a week later. Retrace works on the mistake instead. Paste a failed solution and it will:
+
+- **Find the bug** and name the type of mistake, such as a state update or an off-by-one.
+- **Score how close you were**, judging the approach separately from the code.
+- **Give hints one level at a time:** the pattern, then the bug, then the fix in words. The chat never goes past the hints you've opened.
+- **Replay your code step by step** on a failing test, with the call stack and data structures drawn beside the line that's running.
+- **Track which mistakes repeat** across patterns and suggest what to practise next.
+
+> **Status:** in active development. The full interface works today on sample data. The backend has its foundations, and the AI pipeline is next. See the [roadmap](#roadmap).
+
+## A closer look
+
+**Hints that stop short of the answer**
+
+![A session: the annotated solution and its tests on the left, the coach with two of three hints open on the right](docs/images/session.png)
+
+**A map of the mistakes you repeat**
+
+![The progress page: a heatmap of problem patterns against mistake types, with a suggestion for what to study next](docs/images/progress.png)
+
+## How it will work
+
+```mermaid
+flowchart LR
+    UI["React app"] --> API["FastAPI"]
+    API --> DB[("Postgres")]
+    API --> LLM["Claude API"]
+    API --> Sandbox["Docker sandbox<br/>runs and traces your code"]
+    Sandbox -- "real execution trace" --> API
+```
+
+The design decisions behind it:
+
+- **Traces come from running the code, not from the model.** A sandboxed Python tracer records every step, and the model only writes the explanations. It can't invent a variable's value.
+- **Hint limits are enforced in code.** The server only gives the model what the opened hints allow, so a clever chat message can't talk it into revealing the fix.
+- **Small model to classify, larger model to teach.** Sorting a mistake into a category is cheap and easy to measure. Writing a good hint is neither.
+- **Prompts are measured, not guessed.** A hand-labelled set of real failed attempts will score each prompt change.
+- **Model output is validated.** Every response has to match a typed schema before it reaches the database or the screen.
+- **Slow work never blocks the page.** Visualizations build in the background while you keep working.
+
+## Tech stack
+
+| Area | Tools |
+| --- | --- |
+| Front end | React 19, TypeScript, Vite, CodeMirror 6 |
+| Backend | Python 3.12, FastAPI, Pydantic, SQLAlchemy 2, Alembic |
+| Data | PostgreSQL 16 |
+| AI (next) | Claude API with structured outputs and an evaluation suite |
+| Quality | Vitest, Testing Library, pytest, Ruff, Black, GitHub Actions |
+
+## Roadmap
+
+- [x] Interface: code editor, coach, step-by-step visualizer and progress map
+- [x] Backend foundations: API, database, migrations and CI
+- [ ] Mistake classification and closeness scoring
+- [ ] Evaluation set and scoring script
+- [ ] Hints and chat with enforced limits
+- [ ] Sandboxed code runner and tracer
+- [ ] Hints informed by your past mistakes
+
+## Run it locally
+
+**See the interface** (needs Node 26). It runs on sample data, so there's nothing else to set up:
+
+```bash
+cd frontend
+npm install
+npm run dev        # http://localhost:5173
+```
+
+**Run the backend** (needs Docker and [uv](https://docs.astral.sh/uv/)). The interface doesn't call it yet:
 
 ```bash
 cp .env.example .env
-docker compose up -d --wait   # starts Postgres 16 and waits until it is healthy
-docker compose exec db psql -U retrace   # open a SQL shell
-docker compose down           # stop; add -v to also delete the data volume
+docker compose up -d --wait
+cd backend
+uv run alembic upgrade head
+uv run uvicorn app.main:app --reload   # API docs at http://localhost:8000/docs
 ```
 
-Postgres listens on `127.0.0.1:5432` only. Change `POSTGRES_PORT` in `.env` if that port is taken.
+More detail for each half: [frontend](frontend/README.md) · [backend](backend/README.md)
+
+## License
+
+[MIT](LICENSE)

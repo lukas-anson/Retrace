@@ -78,7 +78,7 @@ function unfoldAround(state: EditorState, line: number) {
 export function CodeView({ code, highlightedLine, tone = 'current', annotation }: CodeViewProps) {
   const [annotationHost] = useState(() => {
     const host = document.createElement('div');
-    host.className = styles.annotation;
+    host.className = styles.annotationHost;
     return host;
   });
 
@@ -108,7 +108,7 @@ export function CodeView({ code, highlightedLine, tone = 'current', annotation }
   return (
     <>
       <div ref={containerRef} className={styles.code} />
-      {hasAnnotation && createPortal(annotation, annotationHost)}
+      {hasAnnotation && createPortal(<div className={styles.annotation}>{annotation}</div>, annotationHost)}
     </>
   );
 }
