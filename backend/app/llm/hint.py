@@ -12,9 +12,9 @@ OPTIONS = ClaudeAgentOptions(
 )
 
 
-async def ask_claude(prompt: str) -> str:
+async def ask_claude(prompt: str, options: ClaudeAgentOptions = OPTIONS) -> str:
     reply = None
-    async for message in query(prompt=prompt, options=OPTIONS):
+    async for message in query(prompt=prompt, options=options):
         if isinstance(message, ResultMessage):
             if message.is_error:
                 raise RuntimeError(f"Claude call failed: {message.subtype}")
