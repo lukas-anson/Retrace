@@ -33,14 +33,14 @@ Reading the solution to a problem you failed feels like learning, but the same m
 flowchart LR
     UI["React app"] --> API["FastAPI"]
     API --> DB[("Postgres")]
-    API --> LLM["Claude API"]
+    API --> LLM["Claude Agent SDK"]
     API --> Sandbox["Docker sandbox<br/>runs and traces your code"]
     Sandbox -- "real execution trace" --> API
 ```
 
 The design decisions behind it:
 
-- **Traces come from running the code, not from the model.** A sandboxed Python tracer records every step, and the model only writes the explanations. It can't invent a variable's value.
+- **Traces come from running the code, not from the model.** A sandboxed Python tracer records every step, and the model only chooses what to show and explains it. The drawing uses recorded values, so it can't show something that never happened. This approach is based on [ALGOGEN](https://arxiv.org/abs/2605.12159), a 2026 paper on reliable algorithm visualization. [Read the design](docs/visualization.md).
 - **Hint limits are enforced in code.** The server only gives the model what the opened hints allow, so a clever chat message can't talk it into revealing the fix.
 - **Small model to classify, larger model to teach.** Sorting a mistake into a category is cheap and easy to measure. Writing a good hint is neither.
 - **Prompts are measured, not guessed.** A hand-labelled set of real failed attempts will score each prompt change.
@@ -54,7 +54,7 @@ The design decisions behind it:
 | Front end | React 19, TypeScript, Vite, CodeMirror 6 |
 | Backend | Python 3.12, FastAPI, Pydantic, SQLAlchemy 2, Alembic |
 | Data | PostgreSQL 16 |
-| AI (next) | Claude API with structured outputs and an evaluation suite |
+| AI (next) | Claude Agent SDK with structured outputs and an evaluation suite |
 | Quality | Vitest, Testing Library, pytest, Ruff, Black, GitHub Actions |
 
 ## Roadmap
