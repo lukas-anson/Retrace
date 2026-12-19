@@ -411,7 +411,7 @@ class Solution:
     ),
     Case(
         name="two-sum-sorted",
-        mistake_type=MistakeType.WRONG_APPROACH,
+        mistake_type=MistakeType.WRONG_DATA_STRUCTURE,
         test_input="nums=[3,2,3]\ntarget=6",
         expected="[0,2]",
         actual="[1,2]",
