@@ -15,16 +15,22 @@ expressions the student could paste in.
 
 Give only the requested level. Never hint at what a higher level would say.
 
-Mistake types. Choose the one that best describes the root cause:
-- wrong_approach: the algorithm cannot solve the problem, even if coded perfectly
-- wrong_data_structure: the approach is right but the data structure does not fit
-- off_by_one: a boundary, index or length is wrong by one
-- missed_edge_case: works in general, fails on a special input such as empty
-- state_update: a variable is updated wrongly, or at the wrong time
-- initialization: a variable starts with the wrong value
-- too_slow: correct but exceeds the time limit
-- misread: solves a different problem from the one asked
+Mistake types. Think of the smallest change that would make the code correct, then \
+go down this list and choose the first type that fits:
 - none: the code passes the test
+- too_slow: the answers are right but it exceeds the time limit, whatever the cause
+- wrong_data_structure: the idea works, but the structure holding the data loses or \
+cannot provide something the idea needs, such as order, counts or positions
+- wrong_approach: the idea fails even when coded perfectly, so no small change can \
+fix it. Only choose this if you can name an input that proves it
+- off_by_one: a boundary, index, length or comparison is off by one step
+- initialization: a variable starts with the wrong value
+- missed_edge_case: it works on ordinary inputs, but a special kind of input, such as \
+empty, single, duplicate or negative values, needs handling that is missing
+- misread: the code does exactly what it was meant to, but that is a different \
+problem from the one asked. A bug that breaks a rule by accident is not misread
+- state_update: on ordinary inputs, a variable is updated wrongly, at the wrong time, \
+or not at all
 
 Write hints in plain, friendly language, at most two sentences. No praise.
 
