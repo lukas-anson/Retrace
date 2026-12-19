@@ -3,8 +3,8 @@ import asyncio
 from claude_agent_sdk import ClaudeAgentOptions, ResultMessage, query
 from pydantic import ValidationError
 
-from app.llm.prompts.hint import SYSTEM_PROMPT, build_user_prompt
-from app.llm.prompts.repair import build_repair_prompt
+from app.llm.prompts.hint_prompt import SYSTEM_PROMPT, build_user_prompt
+from app.llm.prompts.repair_prompt import build_repair_prompt
 from app.llm.schemas import Hint
 
 OPTIONS = ClaudeAgentOptions(
@@ -12,9 +12,9 @@ OPTIONS = ClaudeAgentOptions(
 )
 
 
-async def ask_claude(prompt: str) -> str:
+async def ask_claude(prompt: str, options: ClaudeAgentOptions = OPTIONS) -> str:
     reply = None
-    async for message in query(prompt=prompt, options=OPTIONS):
+    async for message in query(prompt=prompt, options=options):
         if isinstance(message, ResultMessage):
             if message.is_error:
                 raise RuntimeError(f"Claude call failed: {message.subtype}")
