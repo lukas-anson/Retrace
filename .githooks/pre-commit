@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Formats and lints staged files, then stages the fixes. Stops the commit if a problem can't be fixed.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+# Staging a fix would also stage edits deliberately left out of this commit.
+require_fully_staged() {
+  local partly_staged
+  partly_staged=$(git diff --name-only -- "$@")
+  if [[ -n $partly_staged ]]; then
+    printf 'Commit stopped: these files also have unstaged changes. Stage or stash them first.\n%s\n' "$partly_staged" >&2
+    exit 1
+  fi
+}
+
+python_files=()
+while IFS= read -r -d '' file; do
+  python_files+=("$file")
+done < <(git diff --cached --name-only --diff-filter=ACMR -z -- 'backend/*.py')
+
+if ((${#python_files[@]})); then
+  require_fully_staged "${python_files[@]}"
+  (
+    cd backend
+    uv run --quiet ruff check --fix "${python_files[@]#backend/}"
+    uv run --quiet black --quiet "${python_files[@]#backend/}"
+  )
+  git add -- "${python_files[@]}"
+fi
+
+frontend_files=()
+while IFS= read -r -d '' file; do
+  frontend_files+=("$file")
+done < <(git diff --cached --name-only --diff-filter=ACMR -z -- 'frontend/*')
+
+if ((${#frontend_files[@]})); then
+  require_fully_staged "${frontend_files[@]}"
+  (
+    cd frontend
+    node_modules/.bin/oxlint --fix --no-error-on-unmatched-pattern "${frontend_files[@]#frontend/}"
+    node_modules/.bin/prettier --write --ignore-unknown --log-level warn "${frontend_files[@]#frontend/}"
+  )
+  git add -- "${frontend_files[@]}"
+fi
