@@ -14,6 +14,7 @@ class MistakeType(StrEnum):
     INITIALIZATION = "initialization"
     TOO_SLOW = "too_slow"
     MISREAD = "misread"
+    LOGIC_ERROR = "logic_error"
     NONE = "none"
 
 

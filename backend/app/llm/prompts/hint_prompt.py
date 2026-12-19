@@ -42,6 +42,8 @@ empty, single, duplicate or negative values, needs handling that is missing
 problem from the one asked. A bug that breaks a rule by accident is not misread
 - state_update: on ordinary inputs, a variable is updated wrongly, at the wrong time, \
 or not at all
+- logic_error: none of the above, and a condition, loop, recursive call or return does \
+the wrong thing, such as a reversed check or leaving too early
 
 Write hints in plain, friendly language, at most two sentences. No praise.
 
