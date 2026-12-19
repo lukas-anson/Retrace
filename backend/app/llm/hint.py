@@ -1,8 +1,10 @@
 import asyncio
 
 from claude_agent_sdk import ClaudeAgentOptions, ResultMessage, query
+from pydantic import ValidationError
 
 from app.llm.prompts.hint import SYSTEM_PROMPT, build_user_prompt
+from app.llm.prompts.repair import build_repair_prompt
 from app.llm.schemas import Hint
 
 OPTIONS = ClaudeAgentOptions(
@@ -27,7 +29,12 @@ async def get_hint(
 ) -> Hint:
     prompt = build_user_prompt(code, test_input, expected, actual, level)
     reply = await ask_claude(prompt)
-    return Hint.model_validate_json(reply)
+    try:
+        return Hint.model_validate_json(reply)
+    except ValidationError as error:
+        repair_prompt = build_repair_prompt(prompt, reply, str(error))
+        repaired_reply = await ask_claude(repair_prompt)
+        return Hint.model_validate_json(repaired_reply)
 
 
 SAMPLE_CODE = """\
