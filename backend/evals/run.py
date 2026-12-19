@@ -1,7 +1,7 @@
 import asyncio
 
 from app.llm.hint import get_hint
-from evals.cases import CASES, Case
+from evals.cases import CASES, HELD_OUT_CASES, Case
 
 
 async def run_case(case: Case) -> bool:
@@ -18,8 +18,9 @@ async def run_case(case: Case) -> bool:
 
 
 async def main() -> None:
-    results = [await run_case(case) for case in CASES]
-    print(f"{sum(results)}/{len(results)}")
+    for name, cases in [("tuned on", CASES), ("held out", HELD_OUT_CASES)]:
+        results = [await run_case(case) for case in cases]
+        print(f"{name}: {sum(results)}/{len(results)}")
 
 
 if __name__ == "__main__":

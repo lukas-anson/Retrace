@@ -461,7 +461,7 @@ class Solution:
     ),
     Case(
         name="word-break",
-        mistake_type=MistakeType.WRONG_APPROACH,
+        mistake_type=MistakeType.LOGIC_ERROR,
         test_input='s="cars"\nwordDict=["car","ca","rs"]',
         expected="true",
         actual="false",
@@ -1095,6 +1095,380 @@ class Solution:
             for word in wordDict:
                 if s.startswith(word, string_index) and dfs(string_index + len(word)):
                     return True
+            return False
+
+        return dfs(0)
+""",
+    ),
+]
+
+HELD_OUT_CASES = [
+    Case(
+        name="number-of-islands-early-return",
+        mistake_type=MistakeType.LOGIC_ERROR,
+        test_input='grid=[["0","1","1","1","0"],["0","1","0","1","0"],["1","1","0","0","0"],["0","0","0","0","0"]]',
+        expected="1",
+        actual="3",
+        code="""\
+class Solution:
+    def numIslands(self, grid: List[List[str]]) -> int:
+
+        island_count = 0
+
+        def dfs(i,j):
+            if grid[i][j] == "0":
+                return
+
+            grid[i][j] = "0"
+
+            # right
+            if len(grid) > i + 1:
+                dfs(i+1, j)
+
+            # left
+            if j > 0:
+                dfs(i, j - 1)
+            return
+
+            # down
+            if len(grid[i]) > j + 1:
+                dfs(i, j+1)
+
+            # up
+            if i > 0:
+                dfs(i - 1, j)
+
+
+        for i in range(len(grid)):
+            for j in range(len(grid[i])):
+                if grid[i][j] == "1":
+                    print(i,j)
+                    island_count += 1
+                    dfs(i,j)
+
+        return island_count
+""",
+    ),
+    Case(
+        name="number-of-islands-missing-direction",
+        mistake_type=MistakeType.LOGIC_ERROR,
+        test_input='grid=[["1","0","1","1","1"],["1","0","1","0","1"],["1","1","1","0","1"]]',
+        expected="1",
+        actual="2",
+        code="""\
+class Solution:
+    def numIslands(self, grid: List[List[str]]) -> int:
+
+        island_count = 0
+
+        def dfs(i,j):
+            if grid[i][j] == "0":
+                return
+
+            grid[i][j] = "0"
+
+            # right
+            if len(grid) > i + 1:
+                dfs(i+1, j)
+
+            # down
+            if len(grid[i]) > j + 1:
+                dfs(i, j+1)
+
+            # left
+            if j > 0:
+                dfs(i, j - 1)
+            return
+
+        for i in range(len(grid)):
+            for j in range(len(grid[i])):
+                if grid[i][j] == "1":
+                    print(i,j)
+                    island_count += 1
+                    dfs(i,j)
+
+        return island_count
+""",
+    ),
+    Case(
+        name="max-area-of-island",
+        mistake_type=MistakeType.LOGIC_ERROR,
+        test_input="grid=[[1,1,1,1,1]]",
+        expected="5",
+        actual="1",
+        code="""\
+class Solution:
+    def maxAreaOfIsland(self, grid: List[List[int]]) -> int:
+
+        max_area = 0
+
+        def dfs(i,j):
+            if i < 0 or i >= len(grid) or j < 0 or j >= len(grid) or grid[i][j] == 0:
+                return 0
+
+            grid[i][j] = 0
+
+            return (1 + dfs(i+1,j) + dfs(i,j+1) + dfs(i-1,j) + dfs(i,j-1))
+
+
+        for i in range(len(grid)):
+            for j in range(len(grid[i])):
+                if grid[i][j] == 1:
+                    max_area = max(max_area, dfs(i,j))
+                    print(i,j)
+                    print(max_area)
+
+        return max_area
+""",
+    ),
+    Case(
+        name="clone-graph",
+        mistake_type=MistakeType.LOGIC_ERROR,
+        test_input="adjList=[[2],[1,3],[2]]",
+        expected="[[2],[1,3],[2]]",
+        actual="TypeError: 'Node' object is not iterable",
+        code='''\
+"""
+# Definition for a Node.
+class Node:
+    def __init__(self, val = 0, neighbors = None):
+        self.val = val
+        self.neighbors = neighbors if neighbors is not None else []
+"""
+
+class Solution:
+    def cloneGraph(self, node: Optional['Node']) -> Optional['Node']:
+
+        old_to_new = {}
+
+        def dfs(node):
+            if node in old_to_new:
+                return old_to_new[node]
+
+            copy = Node(node.val)
+            old_to_new[node] = copy
+
+            for neighbor in node:
+                copy.neighbors.append(dfs(neighbor))
+            return copy
+
+        return dfs(node) if node else None
+''',
+    ),
+    Case(
+        name="balanced-binary-tree",
+        mistake_type=MistakeType.LOGIC_ERROR,
+        test_input="root=[1,2,3,null,null,4]",
+        expected="true",
+        actual="RecursionError: maximum recursion depth exceeded",
+        code="""\
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+class Solution:
+    def isBalanced(self, root: Optional[TreeNode]) -> bool:
+
+        self.isBalanced = True
+
+        def dfs(node):
+
+            if not node:
+                return 0
+
+            left = dfs(root.left)
+            right = dfs(root.right)
+
+            if abs(left - right) > 1:
+                self.isBalance = False
+
+            return 1 + max(left, right)
+
+        dfs(root)
+        return self.isBalanced
+""",
+    ),
+    Case(
+        name="house-robber-wrong-direction",
+        mistake_type=MistakeType.LOGIC_ERROR,
+        test_input="nums=[1,1,3,3]",
+        expected="4",
+        actual="IndexError: list index out of range",
+        code="""\
+class Solution:
+    def rob(self, nums: List[int]) -> int:
+
+        cache = [-1] * len(nums)
+
+        def dfs(i):
+            if i < 0:
+                return 0
+
+            if cache[i] != -1:
+                return cache[i]
+
+            cache[i] = max(dfs(i+1), dfs(i+2) + nums[i])
+
+            return cache[i]
+
+        return dfs(len(nums) - 1)
+""",
+    ),
+    Case(
+        name="house-robber-reversed-check",
+        mistake_type=MistakeType.LOGIC_ERROR,
+        test_input="nums=[1,1,3,3]",
+        expected="4",
+        actual="-1",
+        code="""\
+class Solution:
+    def rob(self, nums: List[int]) -> int:
+
+        cache = [-1] * len(nums)
+
+        def dfs(i):
+            if i < 0:
+                return 0
+
+            if cache[i] == -1:
+                return cache[i]
+
+            cache[i] = max(dfs(i+1), dfs(i+2) + nums[i])
+
+            return cache[i]
+
+        return dfs(len(nums) - 1)
+""",
+    ),
+    Case(
+        name="validate-bst-reversed-check",
+        mistake_type=MistakeType.LOGIC_ERROR,
+        test_input="root=[2,1,3]",
+        expected="true",
+        actual="false",
+        code="""\
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+class Solution:
+    def isValidBST(self, root: Optional[TreeNode]) -> bool:
+
+        def dfs(node, left, right) -> bool:
+
+            if not node:
+                return True
+
+            if left < node.val < right:
+                return False
+
+            return dfs(node.left, left, node.val) and dfs(node.right, node.val, right)
+
+        return dfs(root, float("-inf"), float("inf"))
+""",
+    ),
+    Case(
+        name="sliding-window-maximum-index",
+        mistake_type=MistakeType.LOGIC_ERROR,
+        test_input="nums=[7,2,4]\nk=2",
+        expected="[7,4]",
+        actual="[2,4]",
+        code="""\
+class Solution:
+    def maxSlidingWindow(self, nums: List[int], k: int) -> List[int]:
+
+
+        # go through each element in nums
+        # if len(q) == 0:
+        #   add element's index into q
+        # while q[-1] < element
+        #   q.pop()
+        # q.append(element's index)
+        #
+
+        output = []
+        q = deque()
+        l = r = 0
+
+        while r < len(nums):
+
+            while q and q[-1] < nums[r]:
+                q.pop()
+            q.append(r)
+
+            if q[0] < l:
+                q.popleft()
+
+            # only start adding to output when r >= k
+
+            if r+1 >= k:
+                output.append(nums[q[0]])
+                l+=1
+
+            r+=1
+        return output
+""",
+    ),
+    Case(
+        name="three-sum-early-break",
+        mistake_type=MistakeType.LOGIC_ERROR,
+        test_input="nums=[-2,0,1,1,2]",
+        expected="[[-2,0,2],[-2,1,1]]",
+        actual="[[-2,0,2]]",
+        code="""\
+class Solution:
+    def threeSum(self, nums: List[int]) -> List[List[int]]:
+
+        nums.sort()
+        seen = set()
+        answer_list = set()
+
+        for index, num in enumerate(nums):
+            left_index = index + 1
+            right_index = len(nums) - 1
+            if index in seen:
+                break
+            while left_index < right_index:
+                current_sum = num + nums[left_index] + nums[right_index]
+                if current_sum > 0:
+                    right_index -= 1
+                elif current_sum < 0:
+                    left_index += 1
+                else:
+                    print("here")
+                    answer_list.add((num, nums[left_index], nums[right_index]))
+                    break
+            seen.add(index)
+
+        return list(answer_list)
+""",
+    ),
+    Case(
+        name="word-break-ignored-result",
+        mistake_type=MistakeType.LOGIC_ERROR,
+        test_input='s="neetcode"\nwordDict=["neet","code"]',
+        expected="true",
+        actual="false",
+        code="""\
+from functools import cache
+
+class Solution:
+    def wordBreak(self, s: str, wordDict: List[str]) -> bool:
+
+        @cache
+        def dfs(string_index):
+            if string_index == len(s):
+                return True
+
+            for word in wordDict:
+                if s.startswith(word, string_index):
+                    dfs(string_index + len(word))
             return False
 
         return dfs(0)
