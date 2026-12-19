@@ -87,6 +87,12 @@ uv run alembic upgrade head
 uv run uvicorn app.main:app --reload   # API docs at http://localhost:8000/docs
 ```
 
+**Format on commit** (once per clone). This turns on a Git hook that formats and lints the files you commit. It uses the tools installed by the steps above:
+
+```bash
+git config core.hooksPath .githooks
+```
+
 More detail for each half: [frontend](frontend/README.md) · [backend](backend/README.md)
 
 ## License

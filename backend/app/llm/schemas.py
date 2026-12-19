@@ -3,6 +3,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
+
 # Hint Schema
 class MistakeType(StrEnum):
     WRONG_APPROACH = "wrong_approach"
@@ -14,6 +15,7 @@ class MistakeType(StrEnum):
     TOO_SLOW = "too_slow"
     MISREAD = "misread"
     NONE = "none"
+
 
 class Hint(BaseModel):
     analysis: str
@@ -30,15 +32,18 @@ class Structure(BaseModel):
     frontier: str | None
     window: list[str]
 
+
 class LineNote(BaseModel):
     line: int
     note: str
     if_true: str | None
     if_false: str | None
 
+
 class KeyStep(BaseModel):
     step: int
     note: str
+
 
 class VisualizationPlan(BaseModel):
     analysis: str
