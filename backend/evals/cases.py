@@ -336,4 +336,768 @@ class Solution:
         return island_count
 """,
     ),
+    Case(
+        name="jump-game",
+        mistake_type=MistakeType.WRONG_APPROACH,
+        test_input="nums=[2,5,0,0]",
+        expected="true",
+        actual="false",
+        code="""\
+class Solution:
+    def canJump(self, nums: List[int]) -> bool:
+
+        index = 0
+
+        while index < len(nums) - 1:
+            if nums[index] == 0:
+                return False
+            else:
+                index += nums[index]
+
+        return True
+""",
+    ),
+    Case(
+        name="number-of-connected-components",
+        mistake_type=MistakeType.WRONG_APPROACH,
+        test_input="n=5\nedges=[[0,1],[1,2],[0,2],[3,4]]",
+        expected="2",
+        actual="3",
+        code="""\
+class Solution:
+    def countComponents(self, n: int, edges: List[List[int]]) -> int:
+
+        start_set = set()
+        end_set = set()
+        counter = 0
+
+        for i,j in edges:
+            start_set.add(i)
+            end_set.add(j)
+
+
+        for item in edges:
+            if item[1] not in start_set:
+                counter += 1
+
+        return counter
+""",
+    ),
+    Case(
+        name="longest-consecutive-sequence",
+        mistake_type=MistakeType.WRONG_APPROACH,
+        test_input="nums=[100,4,200,1,3,2]",
+        expected="4",
+        actual="3",
+        code="""\
+class Solution:
+    def longestConsecutive(self, nums: List[int]) -> int:
+
+        if len(nums) == 0:
+            return 0
+        nums_set = list(set(nums))
+        longest = 0
+        max_longest = 0
+
+        for index in range(1, len(nums_set)):
+            if abs(nums_set[index] - nums_set[index - 1]) == 1:
+                longest += 1
+            else:
+                longest = 0
+            if longest > max_longest:
+                max_longest = longest
+        return max_longest + 1
+""",
+    ),
+    Case(
+        name="two-sum-sorted",
+        mistake_type=MistakeType.WRONG_APPROACH,
+        test_input="nums=[3,2,3]\ntarget=6",
+        expected="[0,2]",
+        actual="[1,2]",
+        code="""\
+class Solution:
+    def twoSum(self, nums: List[int], target: int) -> List[int]:
+
+        nums = sorted(nums)
+        left_pointer = 0
+        right_pointer = len(nums) - 1
+
+        two_sum = nums[left_pointer] + nums[right_pointer]
+
+        while (two_sum != target):
+            if (two_sum < target):
+                left_pointer += 1
+            else:
+                right_pointer -=1
+
+            two_sum = nums[left_pointer] + nums[right_pointer]
+        return [left_pointer, right_pointer]
+""",
+    ),
+    Case(
+        name="two-sum-unsorted",
+        mistake_type=MistakeType.WRONG_APPROACH,
+        test_input="nums=[-1,-2,-3,-4,-5]\ntarget=-8",
+        expected="[2,4]",
+        actual="IndexError: list index out of range",
+        code="""\
+class Solution:
+    def twoSum(self, nums: List[int], target: int) -> List[int]:
+        left_pointer = 0
+        right_pointer = len(nums) - 1
+
+        two_sum = nums[left_pointer] + nums[right_pointer]
+
+        while (two_sum != target):
+            if (two_sum < target):
+                left_pointer += 1
+            else:
+                right_pointer -=1
+
+            two_sum = nums[left_pointer] + nums[right_pointer]
+        return [left_pointer, right_pointer]
+""",
+    ),
+    Case(
+        name="word-break",
+        mistake_type=MistakeType.WRONG_APPROACH,
+        test_input='s="cars"\nwordDict=["car","ca","rs"]',
+        expected="true",
+        actual="false",
+        code="""\
+from functools import cache
+
+class Solution:
+    def wordBreak(self, s: str, wordDict: List[str]) -> bool:
+
+        @cache
+        def dfs(string_index):
+            if string_index == len(s):
+                return True
+
+            for word in wordDict:
+                if s.startswith(word, string_index):
+                    return dfs(string_index + len(word))
+            return False
+
+        return dfs(0)
+""",
+    ),
+    Case(
+        name="last-stone-weight",
+        mistake_type=MistakeType.WRONG_DATA_STRUCTURE,
+        test_input="stones=[7,6,7,6,9]",
+        expected="3",
+        actual="5",
+        code="""\
+class Solution:
+    def lastStoneWeight(self, stones: List[int]) -> int:
+
+        stones.sort(reverse=True)
+        heap = [stones[0]]
+
+        for stone in stones[1:]:
+            curr = heap.pop()
+            heap.append(abs(curr - stone))
+
+        return heap[0]
+""",
+    ),
+    Case(
+        name="house-robber-ii-slice",
+        mistake_type=MistakeType.OFF_BY_ONE,
+        test_input="nums=[1,2,3,1]",
+        expected="4",
+        actual="3",
+        code="""\
+class Solution:
+    def rob(self, nums: List[int]) -> int:
+
+        def best_rob(nums):
+            cache = [-1] * len(nums)
+
+            def dfs(i):
+
+                if i < 0:
+                    return 0
+
+                if cache[i] != -1:
+                    return cache[i]
+
+                cache[i] = max(dfs(i-1), nums[i] + dfs(i-2))
+                return cache[i]
+
+            return dfs(len(nums) - 1)
+
+        return max(best_rob(nums[1:]), best_rob(nums[:-2]))
+""",
+    ),
+    Case(
+        name="validate-binary-search-tree",
+        mistake_type=MistakeType.OFF_BY_ONE,
+        test_input="root=[2,2,2]",
+        expected="false",
+        actual="true",
+        code="""\
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+class Solution:
+    def isValidBST(self, root: Optional[TreeNode]) -> bool:
+
+        def dfs(node, left, right) -> bool:
+
+            if not node:
+                return True
+
+            if not left <= node.val <= right:
+                return False
+
+            return dfs(node.left, left, node.val) and dfs(node.right, node.val, right)
+
+        return dfs(root, float("-inf"), float("inf"))
+""",
+    ),
+    Case(
+        name="binary-tree-right-side-view",
+        mistake_type=MistakeType.MISSED_EDGE_CASE,
+        test_input="root=[]",
+        expected="[]",
+        actual="AttributeError: 'NoneType' object has no attribute 'val'",
+        code="""\
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+from collections import deque
+class Solution:
+    def rightSideView(self, root: Optional[TreeNode]) -> List[int]:
+
+        # do BFS and the when the len(q) == 1 that is the node we add to our answer list
+
+        q = deque([root])
+        answer = []
+        while q:
+            q_length = len(q)
+            for index in range(q_length):
+                current_node = q.popleft()
+                if index == q_length - 1:
+                    answer.append(current_node.val)
+
+                if current_node.left:
+                    q.append(current_node.left)
+                if current_node.right:
+                    q.append(current_node.right)
+
+        return answer
+""",
+    ),
+    Case(
+        name="evaluate-rpn-negative-division",
+        mistake_type=MistakeType.MISSED_EDGE_CASE,
+        test_input='tokens=["10","6","9","3","+","-11","*","/","*","17","+","5","+"]',
+        expected="22",
+        actual="12",
+        code="""\
+class Solution:
+    def evalRPN(self, tokens: List[str]) -> int:
+        stack = []
+
+        operators = {"+", "-", "*", "/"}
+
+        for token in tokens:
+            if token in operators:
+                # pop last 2 values from stack and do operation
+                value_one = stack.pop()
+                value_two = stack.pop()
+                if token == "+":
+                    stack.append(value_two + value_one)
+                if token == "-":
+                    stack.append(value_two - value_one)
+                if token == "*":
+                    stack.append(value_two * value_one)
+                if token == "/":
+                    stack.append(value_two // value_one)
+            else:
+                value = int(token)
+                stack.append(value)
+        return stack[0]
+""",
+    ),
+    Case(
+        name="longest-consecutive-sequence-empty",
+        mistake_type=MistakeType.MISSED_EDGE_CASE,
+        test_input="nums=[]",
+        expected="0",
+        actual="1",
+        code="""\
+class Solution:
+    def longestConsecutive(self, nums: List[int]) -> int:
+
+        # [2,20,4,10,3,4,5]
+        nums_set = set(nums)
+        longest = 0
+
+        for num in nums_set:
+            local_longest = 0
+            flag = True
+
+            while flag:
+                if num+1 in nums_set:
+                    local_longest+=1
+                    num+=1
+                else:
+                    longest = max(longest, local_longest)
+                    flag = False
+        return longest + 1
+""",
+    ),
+    Case(
+        name="encode-and-decode-strings",
+        mistake_type=MistakeType.MISSED_EDGE_CASE,
+        test_input='strs=[""]',
+        expected='[""]',
+        actual="[]",
+        code="""\
+class Solution:
+
+    def encode(self, strs: List[str]) -> str:
+        if len(strs) > 0:
+            return "@#.".join(strs)
+        return ""
+
+    def decode(self, s: str) -> List[str]:
+        if len(s) > 0:
+            return s.split("@#.")
+        return []
+""",
+    ),
+    Case(
+        name="three-sum-duplicates",
+        mistake_type=MistakeType.MISSED_EDGE_CASE,
+        test_input="nums=[0,0,0,0]",
+        expected="[[0,0,0]]",
+        actual="[[0,0,0],[0,0,0]]",
+        code="""\
+class Solution:
+    def threeSum(self, nums: List[int]) -> List[List[int]]:
+
+        nums.sort()
+        seen = set()
+        answer_list = []
+
+        for index, num in enumerate(nums):
+            left_index = index + 1
+            right_index = len(nums) - 1
+            if index in seen:
+                break
+            while left_index < right_index:
+                current_sum = num + nums[left_index] + nums[right_index]
+                if current_sum > 0:
+                    right_index -= 1
+                elif current_sum < 0:
+                    left_index += 1
+                else:
+                    print("here")
+                    answer_list.append([num, nums[left_index], nums[right_index]])
+                    break
+            seen.add(index)
+
+        return answer_list
+""",
+    ),
+    Case(
+        name="valid-parentheses",
+        mistake_type=MistakeType.MISSED_EDGE_CASE,
+        test_input='s="]"',
+        expected="false",
+        actual="IndexError: list index out of range",
+        code="""\
+class Solution:
+    def isValid(self, s: str) -> bool:
+
+        stack = []
+
+        for letter in s:
+            if letter is "[":
+                stack.append(letter)
+            elif letter is "{":
+                stack.append(letter)
+            elif letter is "(":
+                stack.append(letter)
+            elif letter is "]":
+                if stack[-1] is "[":
+                    stack.pop()
+                else: return False
+            elif letter is "}":
+                if stack[-1] is "{":
+                    stack.pop()
+                else: return False
+            elif letter is ")":
+                if stack[-1] is "(":
+                    stack.pop()
+                else: return False
+        if len(stack) == 0: return True
+        return False
+""",
+    ),
+    Case(
+        name="same-tree",
+        mistake_type=MistakeType.MISSED_EDGE_CASE,
+        test_input="p=[4,7]\nq=[4,null,7]",
+        expected="false",
+        actual="true",
+        code="""\
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+class Solution:
+    def isSameTree(self, p: Optional[TreeNode], q: Optional[TreeNode]) -> bool:
+
+        self.left = []
+        self.right = []
+
+        def dfs(p,q):
+
+            if not p or not q:
+
+                return True
+
+            self.left.append(p.val)
+            self.right.append(q.val)
+
+
+            dfs(p.left, q.left)
+            dfs(p.right, q.right)
+
+        dfs(p,q)
+        print(self.left)
+        print(self.right)
+        return self.left == self.right
+""",
+    ),
+    Case(
+        name="happy-number",
+        mistake_type=MistakeType.MISSED_EDGE_CASE,
+        test_input="n=7",
+        expected="true",
+        actual="false",
+        code="""\
+class Solution:
+    def isHappy(self, n: int) -> bool:
+
+        n_letter = str(n)
+
+        while len(n_letter) > 1:
+            local_list = []
+            for letter in n_letter:
+                squared = int(letter)**2
+                local_list.append(squared)
+            n_letter = str(sum(local_list))
+        if n_letter == "1":
+            return True
+        else:
+            return False
+""",
+    ),
+    Case(
+        name="maximum-product-subarray",
+        mistake_type=MistakeType.STATE_UPDATE,
+        test_input="nums=[2,4,-3,5]",
+        expected="8",
+        actual="5",
+        code="""\
+class Solution:
+    def maxProduct(self, nums: List[int]) -> int:
+        answer = nums[0]
+        curr_min = 1
+        curr_max = 1
+
+        for num in nums:
+            temp = curr_max * num
+            curr_max = max(curr_max * num, curr_min * num, num)
+            curr_min = min(temp, curr_min * num, num)
+            answer = max(curr_max, curr_min)
+
+        return answer
+""",
+    ),
+    Case(
+        name="merge-intervals",
+        mistake_type=MistakeType.STATE_UPDATE,
+        test_input="intervals=[[1,4],[2,3]]",
+        expected="[[1,4]]",
+        actual="[[1,3]]",
+        code="""\
+class Solution:
+    def merge(self, intervals: List[List[int]]) -> List[List[int]]:
+
+
+        # [[1,3],[1,5],[6,7]]
+
+        # look for when [i][1] < [j][0] then add [[i][0],[j-1][1]]
+
+        i,j = 0,1
+
+        intervals.sort(key=lambda i: i[0])
+
+        answer_list = []
+
+        while i < len(intervals) and j < len(intervals):
+            if intervals[i][1] < intervals[j][0]:
+                answer_list.append([intervals[i][0], intervals[j-1][1]])
+                i = j
+            j += 1
+
+        answer_list.append([intervals[i][0], intervals[j-1][1]])
+        return answer_list
+
+
+        # i = 0
+        # j = 2
+        # intervals[i][1] = 3
+        # intervals[j][0] = 6
+        # answer_list = [1,5]
+""",
+    ),
+    Case(
+        name="evaluate-rpn-late-rounding",
+        mistake_type=MistakeType.MISREAD,
+        test_input='tokens=["10","6","9","3","+","-11","*","/","*","17","+","5","+"]',
+        expected="22",
+        actual="21",
+        code="""\
+class Solution:
+    def evalRPN(self, tokens: List[str]) -> int:
+        stack = []
+
+        operators = {"+", "-", "*", "/"}
+
+        for token in tokens:
+            if token in operators:
+                # pop last 2 values from stack and do operation
+                value_one = stack.pop()
+                value_two = stack.pop()
+                if token == "+":
+                    stack.append(value_two + value_one)
+                if token == "-":
+                    stack.append(value_two - value_one)
+                if token == "*":
+                    stack.append(value_two * value_one)
+                if token == "/":
+                    stack.append(value_two / value_one)
+            else:
+                value = int(token)
+                stack.append(value)
+        return int(stack[0])
+""",
+    ),
+    Case(
+        name="valid-anagram-slow",
+        mistake_type=MistakeType.TOO_SLOW,
+        test_input='s="aaaa..." (very long, cut off by NeetCode)\nt=(cut off by NeetCode)',
+        expected="true",
+        actual="Time Limit Exceeded",
+        code="""\
+class Solution:
+    def isAnagram(self, s: str, t: str) -> bool:
+        if (len(s) != len(t)):
+            return False
+
+        list_s = list(s)
+        list_t = list(t)
+
+        for letter in list_s:
+            if letter not in list_t:
+                return False
+            list_t.remove(letter)
+        return True
+""",
+    ),
+    Case(
+        name="course-schedule",
+        mistake_type=MistakeType.TOO_SLOW,
+        test_input="numCourses=1000\nprerequisites=[[1,0],[2,1],[2,0],[3,2],[3,1],[4,3],[4,2],...] (cut off by NeetCode)",
+        expected="true",
+        actual="Time Limit Exceeded",
+        code="""\
+class Solution:
+    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:
+
+        adj_list = {i: [] for i in range(numCourses)}
+
+        for course, prereq in prerequisites:
+            adj_list[course].append(prereq)
+
+        seen = set()
+
+        def dfs(course):
+            if course in seen:
+                return False
+            if len(adj_list[course]) == 0:
+                return True
+
+            seen.add(course)
+            for prereq in adj_list[course]:
+                if not dfs(prereq):
+                    return False
+            seen.remove(course)
+            return True
+
+
+        for course in range(numCourses):
+            if not dfs(course):
+                return False
+
+        return True
+""",
+    ),
+    Case(
+        name="longest-consecutive-sequence-slow",
+        mistake_type=MistakeType.TOO_SLOW,
+        test_input="nums=[7225,333,70856,7417,5518,...] (very long, cut off by NeetCode)",
+        expected="100000",
+        actual="Time Limit Exceeded",
+        code="""\
+class Solution:
+    def longestConsecutive(self, nums: List[int]) -> int:
+
+        # [2,20,4,10,3,4,5]
+        nums_set = set(nums)
+        longest = 0
+
+        if len(nums) == 0:
+            return 0;
+
+        for num in nums_set:
+            local_longest = 0
+            flag = True
+
+            while flag:
+                if num+1 in nums_set:
+                    local_longest+=1
+                    num+=1
+                else:
+                    longest = max(longest, local_longest)
+                    flag = False
+        return longest + 1
+""",
+    ),
+    Case(
+        name="sliding-window-maximum",
+        mistake_type=MistakeType.TOO_SLOW,
+        test_input="nums=[0,0,0,0,0,0,0,0,0,0,0,1,...] (very long, cut off by NeetCode)\nk=(cut off by NeetCode)",
+        expected="[4,4,4,4,4,...] (cut off by NeetCode)",
+        actual="Time Limit Exceeded",
+        code="""\
+class Solution:
+    def maxSlidingWindow(self, nums: List[int], k: int) -> List[int]:
+
+        left = 0
+        max_list = []
+
+        for right in range(k, len(nums)+1):
+            window = nums[left:right]
+            max_list.append(sorted(window)[-1])
+            left+=1
+
+        return max_list
+""",
+    ),
+    Case(
+        name="three-sum-slow",
+        mistake_type=MistakeType.TOO_SLOW,
+        test_input="nums=[0,-60479,94881,0,69541,...] (very long, cut off by NeetCode)",
+        expected="[[0,0,0]]",
+        actual="Time Limit Exceeded",
+        code="""\
+class Solution:
+    def threeSum(self, nums: List[int]) -> List[List[int]]:
+
+        answer_list = []
+
+        for i in range(len(nums)):
+            for j in range(i+1, len(nums)):
+                target = -(nums[i] + nums[j])
+                match = next((item for idx, item in enumerate(nums) if idx != i and idx != j and item == target), None)
+                output = [nums[i], nums[j], match]
+                if(match is not None):
+                    if (sorted(output) not in answer_list):
+                        answer_list.append(sorted(output))
+        return answer_list
+""",
+    ),
+    Case(
+        name="trapping-rain-water-correct",
+        mistake_type=MistakeType.NONE,
+        test_input="height=[0,2,0,3,1,0,1,3,2,1]",
+        expected="9",
+        actual="9",
+        code="""\
+class Solution:
+    def trap(self, height: List[int]) -> int:
+
+        total_water = 0
+        prefix_array = []
+        postfix_array = []
+
+        prev_max = 0
+        for value in height:
+            prefix_array.append(prev_max)
+            prev_max = max(prev_max, value)
+
+        post_max = 0
+        for value in reversed(height):
+            postfix_array.append(post_max)
+            post_max = max(post_max, value)
+
+        postfix_array.reverse()
+
+        for i in range(len(height)):
+            local_water = min(prefix_array[i], postfix_array[i]) - height[i]
+
+            if local_water >= 0:
+                total_water += local_water
+
+
+        return total_water
+""",
+    ),
+    Case(
+        name="word-break-correct",
+        mistake_type=MistakeType.NONE,
+        test_input='s="cars"\nwordDict=["car","ca","rs"]',
+        expected="true",
+        actual="true",
+        code="""\
+from functools import cache
+
+class Solution:
+    def wordBreak(self, s: str, wordDict: List[str]) -> bool:
+
+        @cache
+        def dfs(string_index):
+            if string_index == len(s):
+                return True
+
+            for word in wordDict:
+                if s.startswith(word, string_index) and dfs(string_index + len(word)):
+                    return True
+            return False
+
+        return dfs(0)
+""",
+    ),
 ]
