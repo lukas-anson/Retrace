@@ -4,7 +4,7 @@ from claude_agent_sdk import ClaudeAgentOptions
 from pydantic import BaseModel
 
 from app.llm.hint import ask_claude, get_hint
-from app.llm.prompts.hint import HINT_LEVELS, build_user_prompt
+from app.llm.prompts.hint_prompt import HINT_LEVELS, build_user_prompt
 from app.llm.schemas import MistakeType
 from evals.cases import CASES, Case
 
