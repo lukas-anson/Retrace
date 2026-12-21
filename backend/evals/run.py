@@ -1,6 +1,6 @@
 import asyncio
 
-from app.llm.hint import get_hint
+from app.llm.hints import get_hint
 from evals.cases import CASES, HELD_OUT_CASES, Case
 
 
