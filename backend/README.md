@@ -13,7 +13,8 @@ uv run black .                         # format
 
 - `app/config.py`: settings, read from environment variables or the root `.env`. A missing value stops the app at startup.
 - `app/db.py`: the engine, the `Base` class for models and `SessionDep`, which gives a route its database session. Routes commit explicitly.
-- `app/main.py`: the app and a health check that queries the database.
+- `app/main.py`: the app, its routers and a health check that queries the database.
+- `app/routers/`: the API routes, one file per resource. `hints.py` returns a hint without Claude's analysis.
 - `migrations/`: Alembic.
 
 ## Changing the database
