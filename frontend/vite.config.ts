@@ -17,4 +17,5 @@ export default defineConfig({
     setupFiles: ['./src/test/setup.ts'],
     css: { modules: { classNameStrategy: 'non-scoped' } },
   },
+  server: { proxy: { '/api': 'http://localhost:8000' } },
 });

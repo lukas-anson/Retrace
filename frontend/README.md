@@ -1,6 +1,6 @@
 # Retrace front end
 
-React 19 + TypeScript + Vite. Runs entirely on an in-memory mock backend until the API exists.
+React 19 + TypeScript + Vite. It has no mock data: a screen is added only once the backend behind it works.
 
 ```bash
 npm install
@@ -13,8 +13,7 @@ npm run build        # type-check and production build
 
 ## Where things live
 
-- `src/api/client.ts`: the `RetraceApi` interface, the only contract between UI and backend.
-- `src/api/mock/`: the in-memory implementation. `slidingWindow.ts` mirrors the sample attempt's Python so outputs and traces are real; the backend replaces it with the sandboxed tracer.
-- `src/pages/`: one component per route. `src/features/`: pieces used by those pages.
+- `src/pages/`: one component per route, listed in `src/routes.tsx`.
+- `src/components/`: shared pieces, such as the layout and the CodeMirror editor.
 
-To connect the real backend, write a fetch-based `RetraceApi` and pass it to `ApiContext` in `main.tsx` instead of `createMockApi()`.
+In development, Vite forwards `/api` to the backend on port 8000 (see `vite.config.ts`).

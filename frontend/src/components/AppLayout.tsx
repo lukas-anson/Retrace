@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router';
+import { Outlet } from 'react-router';
 import styles from './AppLayout.module.css';
 
 // Lucide "history" icon (ISC licence), drawn dark on the accent square.
@@ -26,9 +26,6 @@ function Logo() {
   );
 }
 
-const navClass = ({ isActive }: { isActive: boolean }) =>
-  isActive ? `${styles.navLink} ${styles.navLinkActive}` : styles.navLink;
-
 export function AppLayout() {
   return (
     <div className={styles.shell}>
@@ -37,17 +34,6 @@ export function AppLayout() {
           <Logo />
           Retrace
         </div>
-        <nav aria-label="Main" className={styles.nav}>
-          <NavLink to="/" end className={navClass}>
-            New attempt
-          </NavLink>
-          <NavLink to="/attempts/sample" className={navClass}>
-            Session
-          </NavLink>
-          <NavLink to="/progress" className={navClass}>
-            Progress
-          </NavLink>
-        </nav>
       </header>
       <Outlet />
     </div>

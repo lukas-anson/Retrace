@@ -24,23 +24,3 @@
 .logo {
   flex: none;
 }
-
-.nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px;
-  font-size: 14px;
-}
-
-.navLink {
-  padding: 7px 12px;
-  border-radius: 6px;
-  color: var(--text-muted);
-  text-decoration: none;
-}
-
-.navLinkActive {
-  color: var(--text);
-  background: var(--panel-raised);
-  font-weight: 500;
-}
