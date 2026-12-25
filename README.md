@@ -7,7 +7,7 @@
 
 ![Stepping through a failing test: the bug line is highlighted next to the call stack and a drawing of the sliding window](docs/images/visualize.png)
 
-Reading the solution to a problem you failed feels like learning, but the same mistake tends to come back a week later. Retrace works on the mistake instead. Paste a failed solution and it will:
+Reading the solution to a problem you failed feels like learning, but the same mistake tends to come back a week later. Retrace works on the mistake instead. When it's finished, you'll paste a failed solution and it will:
 
 - **Find the bug** and name the type of mistake, such as a state update or an off-by-one.
 - **Score how close you were**, judging the approach separately from the code.
@@ -15,9 +15,9 @@ Reading the solution to a problem you failed feels like learning, but the same m
 - **Replay your code step by step** on a failing test, with the call stack and data structures drawn beside the line that's running.
 - **Track which mistakes repeat** across patterns and suggest what to practise next.
 
-> **Status:** in active development. The full interface works today on sample data. The backend has its foundations, and the AI pipeline is next. See the [roadmap](#roadmap).
+> **Status:** in active development. The backend can already generate a hint with Claude, and an evaluation set scores the prompts. The app is being built one working feature at a time, so today it only has the form for a failed attempt. The screenshots show the interface design. See the [roadmap](#roadmap).
 
-## A closer look
+## The design
 
 **Hints that stop short of the answer**
 
@@ -43,7 +43,7 @@ The design decisions behind it:
 - **Traces come from running the code, not from the model.** A sandboxed Python tracer records every step, and the model only chooses what to show and explains it. The drawing uses recorded values, so it can't show something that never happened. This approach is based on [ALGOGEN](https://arxiv.org/abs/2605.12159), a 2026 paper on reliable algorithm visualization. [Read the design](docs/visualization.md).
 - **Hint limits are enforced in code.** The server only gives the model what the opened hints allow, so a clever chat message can't talk it into revealing the fix.
 - **Small model to classify, larger model to teach.** Sorting a mistake into a category is cheap and easy to measure. Writing a good hint is neither.
-- **Prompts are measured, not guessed.** A hand-labelled set of real failed attempts will score each prompt change.
+- **Prompts are measured, not guessed.** A hand-labelled set of real failed attempts scores each prompt change.
 - **Model output is validated.** Every response has to match a typed schema before it reaches the database or the screen.
 - **Slow work never blocks the page.** Visualizations build in the background while you keep working.
 
@@ -54,22 +54,24 @@ The design decisions behind it:
 | Front end | React 19, TypeScript, Vite, CodeMirror 6 |
 | Backend | Python 3.12, FastAPI, Pydantic, SQLAlchemy 2, Alembic |
 | Data | PostgreSQL 16 |
-| AI (next) | Claude Agent SDK with structured outputs and an evaluation suite |
+| AI | Claude Agent SDK, with replies validated by Pydantic and an evaluation suite |
 | Quality | Vitest, Testing Library, pytest, Ruff, Black, GitHub Actions |
 
 ## Roadmap
 
-- [x] Interface: code editor, coach, step-by-step visualizer and progress map
+- [x] Interface design
 - [x] Backend foundations: API, database, migrations and CI
-- [ ] Mistake classification and closeness scoring
-- [ ] Evaluation set and scoring script
-- [ ] Hints and chat with enforced limits
-- [ ] Sandboxed code runner and tracer
-- [ ] Hints informed by your past mistakes
+- [x] Hint generation with mistake types, and an evaluation set to score it
+- [ ] Save attempts
+- [ ] Run the submitted code in a sandbox
+- [ ] Hints in the app, one level at a time
+- [ ] Coach chat that stays within the opened hints
+- [ ] Step-by-step visualizations
+- [ ] Closeness scores and a map of repeated mistakes
 
 ## Run it locally
 
-**See the interface** (needs Node 26). It runs on sample data, so there's nothing else to set up:
+**Run the front end** (needs Node 26):
 
 ```bash
 cd frontend
@@ -77,7 +79,7 @@ npm install
 npm run dev        # http://localhost:5173
 ```
 
-**Run the backend** (needs Docker and [uv](https://docs.astral.sh/uv/)). The interface doesn't call it yet:
+**Run the backend** (needs Docker and [uv](https://docs.astral.sh/uv/)). The front end doesn't call it yet:
 
 ```bash
 cp .env.example .env
