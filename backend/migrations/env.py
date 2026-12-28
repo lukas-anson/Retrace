@@ -2,6 +2,7 @@ from logging.config import fileConfig
 
 from alembic import context
 
+from app import models  # noqa: F401
 from app.db import Base, engine
 
 # Autogenerate only sees models that have been imported, so import each model module here.
