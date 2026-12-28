@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict
 
 from app.db import SessionDep
@@ -35,5 +35,14 @@ def create_attempt(request: AttemptRequest, session: SessionDep) -> AttemptRespo
 
     session.add(attempt)
     session.commit()
+
+    return AttemptResponse.model_validate(attempt)
+
+
+@router.get("/attempts/{attempt_id}")
+def get_attempt(attempt_id: int, session: SessionDep) -> AttemptResponse:
+    attempt = session.get(Attempt, attempt_id)
+    if attempt is None:
+        raise HTTPException(status_code=404, detail="Attempt not found")
 
     return AttemptResponse.model_validate(attempt)
