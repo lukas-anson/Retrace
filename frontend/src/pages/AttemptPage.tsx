@@ -1,0 +1,36 @@
+import { useParams } from 'react-router';
+import { useAttempt } from '../api/useAttempt';
+import { CodeView } from '../components/CodeView';
+import styles from './AttemptPage.module.css';
+
+export function AttemptPage() {
+  const { attemptId = '' } = useParams();
+  const { attempt, hasError } = useAttempt(attemptId);
+
+  if (hasError) return <main className={styles.page}>Couldn’t load this attempt.</main>;
+  if (!attempt) return <main className={styles.page} aria-busy="true" />;
+
+  return (
+    <main className={styles.page}>
+      <h1 className={styles.heading}>Attempt {attempt.id}</h1>
+
+      <section className={styles.card}>
+        <div className={styles.cardHeader}>
+          <span>solution.py</span>
+          <span>Python 3</span>
+        </div>
+        <CodeView code={attempt.code} />
+        <dl className={styles.test}>
+          <div className={styles.testValue}>
+            <dt>input</dt>
+            <dd>{attempt.test_input}</dd>
+          </div>
+          <div className={styles.testValue}>
+            <dt>expected</dt>
+            <dd>{attempt.expected}</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+  );
+}
