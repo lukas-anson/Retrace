@@ -1,0 +1,3 @@
+.code :global(.cm-editor) {
+  overflow-x: auto;
+}

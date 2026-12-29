@@ -15,7 +15,7 @@ Reading the solution to a problem you failed feels like learning, but the same m
 - **Replay your code step by step** on a failing test, with the call stack and data structures drawn beside the line that's running.
 - **Track which mistakes repeat** across patterns and suggest what to practise next.
 
-> **Status:** in active development. The backend can already generate a hint with Claude, and an evaluation set scores the prompts. The app is being built one working feature at a time, so today it only has the form for a failed attempt. The screenshots show the interface design. See the [roadmap](#roadmap).
+> **Status:** in active development. The backend can already generate a hint with Claude, and an evaluation set scores the prompts. The app is being built one working feature at a time, so today it saves a failed attempt and shows it on its own page. The screenshots show the interface design. See the [roadmap](#roadmap).
 
 ## The design
 
@@ -62,7 +62,7 @@ The design decisions behind it:
 - [x] Interface design
 - [x] Backend foundations: API, database, migrations and CI
 - [x] Hint generation with mistake types, and an evaluation set to score it
-- [ ] Save attempts
+- [x] Save attempts
 - [ ] Run the submitted code in a sandbox
 - [ ] Hints in the app, one level at a time
 - [ ] Coach chat that stays within the opened hints
@@ -79,7 +79,7 @@ npm install
 npm run dev        # http://localhost:5173
 ```
 
-**Run the backend** (needs Docker and [uv](https://docs.astral.sh/uv/)). The front end doesn't call it yet:
+**Run the backend** (needs Docker and [uv](https://docs.astral.sh/uv/)). The front end needs it to save and load attempts:
 
 ```bash
 cp .env.example .env
