@@ -18,10 +18,10 @@ class MistakeType(StrEnum):
     NONE = "none"
 
 
-class Hint(BaseModel):
+class Diagnosis(BaseModel):
     analysis: str
     mistake_type: MistakeType
-    hint: str
+    hints: tuple[str, str, str]
 
 
 # Visualization Schema

@@ -1,35 +1,44 @@
 from typing import Literal
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
-from app.llm.hints import get_hint
-from app.llm.schemas import MistakeType
+from app.db import SessionDep
+from app.llm.hints import diagnose
+from app.models import Attempt
+from app.routers.attempts import AttemptResponse
 
 router = APIRouter(prefix="/api")
 
 
 class HintRequest(BaseModel):
-    code: str
-    test_input: str
-    expected: str
-    actual: str
     level: Literal[1, 2, 3]
 
 
-class HintResponse(BaseModel):
-    mistake_type: MistakeType
-    hint: str
+@router.post("/attempts/{attempt_id}/hints")
+async def open_hint(
+    attempt_id: int, request: HintRequest, session: SessionDep
+) -> AttemptResponse:
+    attempt = session.get(Attempt, attempt_id)
+    if attempt is None:
+        raise HTTPException(status_code=404, detail="Attempt not found")
 
+    if request.level > attempt.opened_level + 1:
+        raise HTTPException(status_code=409, detail="Open the earlier hints first")
 
-@router.post("/hints")
-async def create_hint(request: HintRequest) -> HintResponse:
-    hint = await get_hint(
-        request.code,
-        request.test_input,
-        request.expected,
-        request.actual,
-        request.level,
-    )
+    if attempt.hints is None:
+        actual = attempt.actual or attempt.error
+        if actual is None:
+            raise HTTPException(status_code=409, detail="This attempt has not been run")
 
-    return HintResponse(mistake_type=hint.mistake_type, hint=hint.hint)
+        diagnosis = await diagnose(
+            attempt.code, attempt.test_input, attempt.expected, actual
+        )
+        attempt.analysis = diagnosis.analysis
+        attempt.mistake_type = diagnosis.mistake_type
+        attempt.hints = list(diagnosis.hints)
+
+    attempt.opened_level = max(attempt.opened_level, request.level)
+    session.commit()
+
+    return AttemptResponse.model_validate(attempt)

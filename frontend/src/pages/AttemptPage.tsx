@@ -1,14 +1,17 @@
 import { useParams } from 'react-router';
 import { useAttempt } from '../api/useAttempt';
 import { CodeView } from '../components/CodeView';
+import { HintPanel } from '../components/HintPanel';
 import styles from './AttemptPage.module.css';
 
 export function AttemptPage() {
   const { attemptId = '' } = useParams();
-  const { attempt, hasError } = useAttempt(attemptId);
+  const { attempt, hasError, isOpeningHint, hasHintError, openNextHint } = useAttempt(attemptId);
 
   if (hasError) return <main className={styles.page}>Couldn’t load this attempt.</main>;
   if (!attempt) return <main className={styles.page} aria-busy="true" />;
+
+  const hasRun = attempt.actual !== null || attempt.error !== null;
 
   return (
     <main className={styles.page}>
@@ -43,6 +46,15 @@ export function AttemptPage() {
           )}
         </dl>
       </section>
+
+      {hasRun && (
+        <HintPanel
+          hints={attempt.opened_hints}
+          isOpening={isOpeningHint}
+          hasError={hasHintError}
+          onOpenNext={openNextHint}
+        />
+      )}
     </main>
   );
 }
