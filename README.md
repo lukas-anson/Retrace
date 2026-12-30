@@ -15,7 +15,7 @@ Reading the solution to a problem you failed feels like learning, but the same m
 - **Replay your code step by step** on a failing test, with the call stack and data structures drawn beside the line that's running.
 - **Track which mistakes repeat** across patterns and suggest what to practise next.
 
-> **Status:** in active development. The backend can already generate a hint with Claude, and an evaluation set scores the prompts. The app is being built one working feature at a time, so today it saves a failed attempt and shows it on its own page. The screenshots show the interface design. See the [roadmap](#roadmap).
+> **Status:** in active development. The backend can already generate a hint with Claude, and an evaluation set scores the prompts. The app is being built one working feature at a time, so today it runs a failed attempt in a sandbox, saves it and shows the result on its own page. The screenshots show the interface design. See the [roadmap](#roadmap).
 
 ## The design
 
@@ -63,7 +63,7 @@ The design decisions behind it:
 - [x] Backend foundations: API, database, migrations and CI
 - [x] Hint generation with mistake types, and an evaluation set to score it
 - [x] Save attempts
-- [ ] Run the submitted code in a sandbox
+- [x] Run the submitted code in a sandbox
 - [ ] Hints in the app, one level at a time
 - [ ] Coach chat that stays within the opened hints
 - [ ] Step-by-step visualizations
@@ -85,6 +85,7 @@ npm run dev        # http://localhost:5173
 cp .env.example .env
 docker compose up -d --wait
 cd backend
+docker build -t retrace-runner sandbox
 uv run alembic upgrade head
 uv run uvicorn app.main:app --reload   # API docs at http://localhost:8000/docs
 ```

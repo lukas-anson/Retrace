@@ -13,6 +13,8 @@ class Attempt(Base):
     code: Mapped[str] = mapped_column(Text)
     test_input: Mapped[str] = mapped_column(Text)
     expected: Mapped[str] = mapped_column(Text)
+    actual: Mapped[str | None] = mapped_column(Text)
+    error: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )

@@ -29,6 +29,18 @@ export function AttemptPage() {
             <dt>expected</dt>
             <dd>{attempt.expected}</dd>
           </div>
+          {attempt.actual !== null && (
+            <div className={styles.testValue}>
+              <dt>your output</dt>
+              <dd>{attempt.actual}</dd>
+            </div>
+          )}
+          {attempt.error !== null && (
+            <div className={styles.testValue}>
+              <dt>error</dt>
+              <dd className={styles.error}>{attempt.error}</dd>
+            </div>
+          )}
         </dl>
       </section>
     </main>

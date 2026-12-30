@@ -5,6 +5,7 @@ from pydantic import BaseModel, ConfigDict
 
 from app.db import SessionDep
 from app.models import Attempt
+from app.sandbox import run_code
 
 router = APIRouter(prefix="/api")
 
@@ -22,15 +23,20 @@ class AttemptResponse(BaseModel):
     code: str
     test_input: str
     expected: str
+    actual: str | None
+    error: str | None
     created_at: datetime
 
 
 @router.post("/attempts", status_code=201)
 def create_attempt(request: AttemptRequest, session: SessionDep) -> AttemptResponse:
+    result = run_code(request.code, request.test_input)
     attempt = Attempt(
         code=request.code,
         test_input=request.test_input,
         expected=request.expected,
+        actual=result.output,
+        error=result.error,
     )
 
     session.add(attempt)
