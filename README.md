@@ -15,7 +15,7 @@ Reading the solution to a problem you failed feels like learning, but the same m
 - **Replay your code step by step** on a failing test, with the call stack and data structures drawn beside the line that's running.
 - **Track which mistakes repeat** across patterns and suggest what to practise next.
 
-> **Status:** in active development. The backend can already generate a hint with Claude, and an evaluation set scores the prompts. The app is being built one working feature at a time, so today it runs a failed attempt in a sandbox, saves it and shows the result on its own page. The screenshots show the interface design. See the [roadmap](#roadmap).
+> **Status:** in active development. The app is being built one working feature at a time. Today it runs a failed attempt in a sandbox, finds the mistake with Claude and opens three hints in order, and an evaluation set scores the prompts. The screenshots show the interface design. See the [roadmap](#roadmap).
 
 ## The design
 
@@ -64,7 +64,7 @@ The design decisions behind it:
 - [x] Hint generation with mistake types, and an evaluation set to score it
 - [x] Save attempts
 - [x] Run the submitted code in a sandbox
-- [ ] Hints in the app, one level at a time
+- [x] Hints in the app, one level at a time
 - [ ] Coach chat that stays within the opened hints
 - [ ] Step-by-step visualizations
 - [ ] Closeness scores and a map of repeated mistakes

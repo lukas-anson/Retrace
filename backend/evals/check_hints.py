@@ -3,13 +3,11 @@ import asyncio
 from claude_agent_sdk import ClaudeAgentOptions
 from pydantic import BaseModel
 
-from app.llm.hints import ask_claude, get_hint
+from app.llm.hints import ask_claude, diagnose
 from app.llm.prompts.hint_prompt import HINT_LEVELS, build_user_prompt
 from app.llm.schemas import MistakeType
 from evals.cases import CASES, Case
 
-# Level 3 describes the fix, so it is where a hint is most likely to switch approach.
-LEVEL = 3
 MAX_CONCURRENT_CASES = 4
 
 # These need a different idea, or have no mistake to hint at.
@@ -49,34 +47,44 @@ class Verdict(BaseModel):
 
 
 async def judge_hint(case: Case, hint: str, level: int) -> Verdict:
-    request = build_user_prompt(
-        case.code, case.test_input, case.expected, case.actual, level
+    request = build_user_prompt(case.code, case.test_input, case.expected, case.actual)
+    reply = await ask_claude(
+        f"{request}\nLevel: {level}\n<hint>\n{hint}\n</hint>\n", JUDGE_OPTIONS
     )
-    reply = await ask_claude(f"{request}\n<hint>\n{hint}\n</hint>\n", JUDGE_OPTIONS)
     return Verdict.model_validate_json(reply)
 
 
-async def check_case(case: Case, semaphore: asyncio.Semaphore) -> Verdict:
+def print_problem(case: Case, hint: str, level: int, verdict: Verdict) -> None:
+    print(f"CHECK {case.name}, level {level}")
+    print(f"  keeps approach: {verdict.keeps_approach}")
+    print(f"  fits level: {verdict.fits_level}")
+    print(f"  hint: {hint}")
+    print(f"  reason: {verdict.reason}")
+
+
+async def check_case(case: Case, semaphore: asyncio.Semaphore) -> list[Verdict]:
     async with semaphore:
-        hint = await get_hint(
-            case.code, case.test_input, case.expected, case.actual, LEVEL
+        diagnosis = await diagnose(
+            case.code, case.test_input, case.expected, case.actual
         )
-        verdict = await judge_hint(case, hint.hint, LEVEL)
-    if not (verdict.keeps_approach and verdict.fits_level):
-        print(f"CHECK {case.name}")
-        print(f"  keeps approach: {verdict.keeps_approach}")
-        print(f"  fits level: {verdict.fits_level}")
-        print(f"  hint: {hint.hint}")
-        print(f"  reason: {verdict.reason}")
-    return verdict
+        verdicts = []
+        for level, hint in enumerate(diagnosis.hints, start=1):
+            verdict = await judge_hint(case, hint, level)
+            if not (verdict.keeps_approach and verdict.fits_level):
+                print_problem(case, hint, level, verdict)
+            verdicts.append(verdict)
+    return verdicts
 
 
 async def main() -> None:
     semaphore = asyncio.Semaphore(MAX_CONCURRENT_CASES)
     cases = [case for case in CASES if case.mistake_type not in EXCLUDED_TYPES]
-    verdicts = await asyncio.gather(*(check_case(case, semaphore) for case in cases))
-    print(f"keeps approach: {sum(v.keeps_approach for v in verdicts)}/{len(cases)}")
-    print(f"fits level: {sum(v.fits_level for v in verdicts)}/{len(cases)}")
+    results = await asyncio.gather(*(check_case(case, semaphore) for case in cases))
+    for level, verdicts in enumerate(zip(*results, strict=True), start=1):
+        keeps_approach = sum(verdict.keeps_approach for verdict in verdicts)
+        fits_level = sum(verdict.fits_level for verdict in verdicts)
+        print(f"level {level} keeps approach: {keeps_approach}/{len(cases)}")
+        print(f"level {level} fits level: {fits_level}/{len(cases)}")
 
 
 if __name__ == "__main__":

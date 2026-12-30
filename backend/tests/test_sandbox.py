@@ -7,12 +7,12 @@ def solution(body: str) -> str:
 
 
 def test_infinite_loop_is_stopped(monkeypatch):
-    monkeypatch.setattr(sandbox, "TIME_LIMIT_SECONDS", 2)
+    monkeypatch.setattr(sandbox, "TIME_LIMIT_SECONDS", 1)
 
     result = run_code(solution("while True: pass"), "1")
 
     assert result.output is None
-    assert result.error == "Stopped after 2 seconds"
+    assert result.error == "Time Limit Exceeded"
 
 
 def test_running_out_of_memory_is_reported():

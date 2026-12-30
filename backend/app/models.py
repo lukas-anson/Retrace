@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import DateTime, Text, func
+from sqlalchemy import ARRAY, DateTime, Text, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db import Base
@@ -15,6 +15,14 @@ class Attempt(Base):
     expected: Mapped[str] = mapped_column(Text)
     actual: Mapped[str | None] = mapped_column(Text)
     error: Mapped[str | None] = mapped_column(Text)
+    analysis: Mapped[str | None] = mapped_column(Text)
+    mistake_type: Mapped[str | None] = mapped_column(Text)
+    hints: Mapped[list[str] | None] = mapped_column(ARRAY(Text))
+    opened_level: Mapped[int] = mapped_column(server_default="0")
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+
+    @property
+    def opened_hints(self) -> list[str]:
+        return (self.hints or [])[: self.opened_level]

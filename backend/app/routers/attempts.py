@@ -4,6 +4,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict
 
 from app.db import SessionDep
+from app.llm.schemas import MistakeType
 from app.models import Attempt
 from app.sandbox import run_code
 
@@ -25,6 +26,8 @@ class AttemptResponse(BaseModel):
     expected: str
     actual: str | None
     error: str | None
+    mistake_type: MistakeType | None
+    opened_hints: list[str]
     created_at: datetime
 
 

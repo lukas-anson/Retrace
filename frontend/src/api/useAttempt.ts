@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
-import { getAttempt, type Attempt } from './attempts';
+import { getAttempt, openHint, type Attempt } from './attempts';
 
 export function useAttempt(id: string) {
   const [attempt, setAttempt] = useState<Attempt | null>(null);
   const [hasError, setHasError] = useState(false);
+  const [isOpeningHint, setIsOpeningHint] = useState(false);
+  const [hasHintError, setHasHintError] = useState(false);
 
   useEffect(() => {
     let isCanceled = false;
@@ -21,5 +23,21 @@ export function useAttempt(id: string) {
       isCanceled = true;
     };
   }, [id]);
-  return { attempt, hasError };
+
+  const openNextHint = async () => {
+    if (!attempt) return;
+
+    setIsOpeningHint(true);
+    setHasHintError(false);
+
+    try {
+      const nextLevel = attempt.opened_hints.length + 1;
+      setAttempt(await openHint(attempt.id, nextLevel));
+    } catch {
+      setHasHintError(true);
+    } finally {
+      setIsOpeningHint(false);
+    }
+  };
+  return { attempt, hasError, isOpeningHint, hasHintError, openNextHint };
 }

@@ -1,19 +1,17 @@
 import asyncio
 
-from app.llm.hints import get_hint
+from app.llm.hints import diagnose
 from evals.cases import CASES, HELD_OUT_CASES, Case
 
 
 async def run_case(case: Case) -> bool:
-    hint = await get_hint(
-        case.code, case.test_input, case.expected, case.actual, level=1
-    )
-    if hint.mistake_type != case.mistake_type:
+    diagnosis = await diagnose(case.code, case.test_input, case.expected, case.actual)
+    if diagnosis.mistake_type != case.mistake_type:
         print(f"WRONG {case.name}")
-        print(f"  expected: {case.mistake_type}, got: {hint.mistake_type}")
-        print(f"  analysis: {hint.analysis}")
+        print(f"  expected: {case.mistake_type}, got: {diagnosis.mistake_type}")
+        print(f"  analysis: {diagnosis.analysis}")
         return False
-    print(f"RIGHT {case.name}: {hint.mistake_type}")
+    print(f"RIGHT {case.name}: {diagnosis.mistake_type}")
     return True
 
 

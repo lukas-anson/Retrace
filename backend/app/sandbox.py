@@ -44,7 +44,7 @@ def run_code(code: str, test_input: str) -> RunResult:
     except subprocess.TimeoutExpired:
         # The timeout only stops the docker command, not the container it started.
         subprocess.run(["docker", "kill", container], capture_output=True, check=False)
-        return RunResult(None, f"Stopped after {TIME_LIMIT_SECONDS} seconds")
+        return RunResult(None, "Time Limit Exceeded")
 
     if process.returncode == DOCKER_FAILED:
         raise RuntimeError(f"Docker couldn't start {IMAGE}. Has the image been built?")
