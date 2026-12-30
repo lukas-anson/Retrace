@@ -6,6 +6,8 @@ export interface NewAttempt {
 
 export interface Attempt extends NewAttempt {
   id: number;
+  actual: string | null;
+  error: string | null;
   created_at: string;
 }
 

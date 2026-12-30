@@ -4,7 +4,7 @@ Python 3.12 + FastAPI + SQLAlchemy 2 + Alembic, managed with [uv](https://docs.a
 
 ```bash
 uv run uvicorn app.main:app --reload   # http://localhost:8000/docs
-uv run pytest                          # needs Postgres running
+uv run pytest                          # needs Postgres running and the runner image built
 uv run ruff check .                    # lint
 uv run black .                         # format
 ```
@@ -15,6 +15,8 @@ uv run black .                         # format
 - `app/db.py`: the engine, the `Base` class for models and `SessionDep`, which gives a route its database session. Routes commit explicitly.
 - `app/main.py`: the app, its routers and a health check that queries the database.
 - `app/routers/`: the API routes, one file per resource. `hints.py` returns a hint without Claude's analysis.
+- `app/sandbox.py`: runs submitted code in a locked-down container and returns its output or error.
+- `sandbox/`: the image for that container. Rebuild it after changing `runner.py`: `docker build -t retrace-runner sandbox`.
 - `migrations/`: Alembic.
 
 ## Changing the database
