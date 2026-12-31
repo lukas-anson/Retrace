@@ -1,3 +1,8 @@
+export interface ChatMessage {
+  role: 'student' | 'coach';
+  text: string;
+}
+
 export interface NewAttempt {
   code: string;
   test_input: string;
@@ -11,6 +16,7 @@ export interface Attempt extends NewAttempt {
   created_at: string;
   mistake_type: string | null;
   opened_hints: string[];
+  messages: ChatMessage[];
 }
 
 async function readAttempt(response: Response): Promise<Attempt> {
@@ -38,4 +44,20 @@ export async function openHint(attemptId: number, level: number): Promise<Attemp
     body: JSON.stringify({ level }),
   });
   return readAttempt(response);
+}
+
+export async function* sendMessage(attemptId: number, text: string): AsyncGenerator<string> {
+  const response = await fetch(`/api/attempts/${attemptId}/messages`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text }),
+  });
+  if (!response.ok || !response.body) throw new Error(`Request failed with status ${response.status}`);
+
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) return;
+    yield value;
+  }
 }

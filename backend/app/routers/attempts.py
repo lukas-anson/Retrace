@@ -4,7 +4,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict
 
 from app.db import SessionDep
-from app.llm.schemas import MistakeType
+from app.llm.schemas import ChatMessage, MistakeType
 from app.models import Attempt
 from app.sandbox import run_code
 
@@ -28,6 +28,7 @@ class AttemptResponse(BaseModel):
     error: str | None
     mistake_type: MistakeType | None
     opened_hints: list[str]
+    messages: list[ChatMessage]
     created_at: datetime
 
 

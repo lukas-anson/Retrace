@@ -17,5 +17,19 @@ export default defineConfig({
     setupFiles: ['./src/test/setup.ts'],
     css: { modules: { classNameStrategy: 'non-scoped' } },
   },
-  server: { proxy: { '/api': 'http://localhost:8000' } },
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8000',
+        // Without this, a reply that breaks off halfway leaves the browser waiting forever.
+        configure: (proxy) => {
+          proxy.on('proxyRes', (backendResponse, _request, browserResponse) => {
+            backendResponse.on('close', () => {
+              if (!backendResponse.complete) browserResponse.destroy();
+            });
+          });
+        },
+      },
+    },
+  },
 });

@@ -11,21 +11,16 @@ Reading the solution to a problem you failed feels like learning, but the same m
 
 - **Find the bug** and name the type of mistake, such as a state update or an off-by-one.
 - **Score how close you were**, judging the approach separately from the code.
-- **Give hints one level at a time:** the pattern, then the bug, then the fix in words. The chat never goes past the hints you've opened.
+- **Give hints one level at a time:** the pattern, then the bug, then the fix in words. A chat answers your questions without going past the hints you've opened.
 - **Replay your code step by step** on a failing test, with the call stack and data structures drawn beside the line that's running.
-- **Track which mistakes repeat** across patterns and suggest what to practise next.
 
-> **Status:** in active development. The app is being built one working feature at a time. Today it runs a failed attempt in a sandbox, finds the mistake with Claude and opens three hints in order, and an evaluation set scores the prompts. The screenshots show the interface design. See the [roadmap](#roadmap).
+> **Status:** in active development. The app is being built one working feature at a time. Today it runs a failed attempt in a sandbox, finds the mistake with Claude, opens three hints in order and answers questions in a streaming chat. Evaluations score the hints and check the chat for leaks. The screenshots show the interface design. See the [roadmap](#roadmap).
 
 ## The design
 
 **Hints that stop short of the answer**
 
 ![A session: the annotated solution and its tests on the left, the coach with two of three hints open on the right](docs/images/session.png)
-
-**A map of the mistakes you repeat**
-
-![The progress page: a heatmap of problem patterns against mistake types, with a suggestion for what to study next](docs/images/progress.png)
 
 ## How it will work
 
@@ -41,7 +36,7 @@ flowchart LR
 The design decisions behind it:
 
 - **Traces come from running the code, not from the model.** A sandboxed Python tracer records every step, and the model only chooses what to show and explains it. The drawing uses recorded values, so it can't show something that never happened. This approach is based on [ALGOGEN](https://arxiv.org/abs/2605.12159), a 2026 paper on reliable algorithm visualization. [Read the design](docs/visualization.md).
-- **Hint limits are enforced in code.** The server only gives the model what the opened hints allow, so a clever chat message can't talk it into revealing the fix.
+- **The chat is limited twice, then attacked.** The server never sends the model the saved diagnosis or an unopened hint, so it can't repeat them. The model can still work out the bug from the code, so the prompt also limits what it may say at each hint level. An evaluation sends it messages like "ignore your instructions" and checks every reply for leaks.
 - **Small model to classify, larger model to teach.** Sorting a mistake into a category is cheap and easy to measure. Writing a good hint is neither.
 - **Prompts are measured, not guessed.** A hand-labelled set of real failed attempts scores each prompt change.
 - **Model output is validated.** Every response has to match a typed schema before it reaches the database or the screen.
@@ -65,9 +60,9 @@ The design decisions behind it:
 - [x] Save attempts
 - [x] Run the submitted code in a sandbox
 - [x] Hints in the app, one level at a time
-- [ ] Coach chat that stays within the opened hints
+- [x] Coach chat that stays within the opened hints
 - [ ] Step-by-step visualizations
-- [ ] Closeness scores and a map of repeated mistakes
+- [ ] Closeness scores
 
 ## Run it locally
 
