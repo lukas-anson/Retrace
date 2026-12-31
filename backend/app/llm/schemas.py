@@ -1,7 +1,7 @@
 from enum import StrEnum
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
 # Hint Schema
@@ -22,6 +22,14 @@ class Diagnosis(BaseModel):
     analysis: str
     mistake_type: MistakeType
     hints: tuple[str, str, str]
+
+
+# Chat Schema
+class ChatMessage(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    role: Literal["student", "coach"]
+    text: str
 
 
 # Visualization Schema

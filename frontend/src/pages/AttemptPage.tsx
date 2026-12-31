@@ -1,5 +1,6 @@
 import { useParams } from 'react-router';
 import { useAttempt } from '../api/useAttempt';
+import { ChatPanel } from '../components/ChatPanel';
 import { CodeView } from '../components/CodeView';
 import { HintPanel } from '../components/HintPanel';
 import styles from './AttemptPage.module.css';
@@ -54,6 +55,10 @@ export function AttemptPage() {
           hasError={hasHintError}
           onOpenNext={openNextHint}
         />
+      )}
+
+      {attempt.opened_hints.length > 0 && (
+        <ChatPanel key={attempt.id} attemptId={attempt.id} savedMessages={attempt.messages} />
       )}
     </main>
   );
