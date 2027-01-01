@@ -61,3 +61,49 @@ export async function* sendMessage(attemptId: number, text: string): AsyncGenera
     yield value;
   }
 }
+
+export interface Variable {
+  type: string;
+  text: string;
+  value: unknown;
+}
+
+export interface Call {
+  id: number;
+  function: string;
+  line: number;
+  variables: Record<string, Variable>;
+}
+
+export interface Step {
+  event: 'call' | 'line' | 'return' | 'error';
+  line: number;
+  taken: boolean | null;
+  returned: Variable | null;
+  error: string | null;
+  stack: Call[];
+}
+
+export interface Structure {
+  view: 'tree' | 'graph' | 'grid' | 'linked_list' | 'array' | 'none';
+  source: string | null;
+  current: string[];
+  visited: string | null;
+  frontier: string | null;
+  window: string[];
+}
+
+export interface Visualization {
+  structure: Structure;
+  steps: Step[];
+  notes: string[];
+  key_steps: number[];
+  bug_step: number | null;
+  is_complete: boolean;
+}
+
+export async function createVisualization(attemptId: number): Promise<Visualization> {
+  const response = await fetch(`/api/attempts/${attemptId}/visualization`, { method: 'POST' });
+  if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+  return response.json();
+}

@@ -1,3 +1,3 @@
 FROM python:3.12-alpine
-COPY runner.py /runner.py
+COPY runner.py recorder.py /
 ENTRYPOINT ["python", "/runner.py"]

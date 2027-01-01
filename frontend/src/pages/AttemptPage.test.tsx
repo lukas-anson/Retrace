@@ -92,3 +92,47 @@ it('gives the message back when the reply breaks off', async () => {
   expect(screen.queryByText(/Trace the/)).not.toBeInTheDocument();
   expect(screen.getByLabelText('Message to the coach')).toHaveValue('Where do I start?');
 });
+
+it('steps through the recorded code', async () => {
+  const stepWith = (left: number, line: number) => ({
+    event: 'line',
+    line,
+    taken: null,
+    returned: null,
+    error: null,
+    stack: [
+      {
+        id: 1,
+        function: 'longest',
+        line,
+        variables: {
+          s: { type: 'str', text: "'ab'", value: 'ab' },
+          left: { type: 'int', text: String(left), value: left },
+        },
+      },
+    ],
+  });
+  const visualization = {
+    structure: { view: 'array', source: 's', current: ['left'], visited: null, frontier: null, window: [] },
+    steps: [stepWith(0, 1), stepWith(1, 1), stepWith(2, 1)],
+    notes: ['Starts at 0.', 'Left moves to 1.', 'Left runs off the end.'],
+    key_steps: [3],
+    bug_step: 3,
+    is_complete: true,
+  };
+  vi.stubGlobal('fetch', async (url: string) =>
+    Response.json(url.endsWith('/visualization') ? visualization : { ...ATTEMPT, opened_hints: ['one', 'two'] }),
+  );
+
+  const { user } = renderApp('/attempts/4');
+  await user.click(await screen.findByRole('button', { name: 'Show it step by step' }));
+  expect(await screen.findByText('Starts at 0.')).toBeInTheDocument();
+
+  await user.click(screen.getByRole('button', { name: 'Next →' }));
+  expect(screen.getByText('Left moves to 1.')).toBeInTheDocument();
+
+  await user.keyboard('{ArrowRight}{ArrowRight}');
+  expect(screen.getByText('Left runs off the end.')).toBeInTheDocument();
+  expect(screen.getByText('left = 2 (outside s)')).toBeInTheDocument();
+  expect(screen.getByText('Step 3 of 3')).toBeInTheDocument();
+});

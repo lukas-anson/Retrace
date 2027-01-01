@@ -1,0 +1,71 @@
+/* A fixed height, so new variables and nested calls scroll instead of moving the page. */
+.stack {
+  height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.running {
+  padding: 10px 12px;
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+}
+
+.waiting {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-muted);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  color: var(--accent-text);
+}
+
+.function {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.variables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 10px 0 0;
+}
+
+.variable {
+  display: flex;
+  gap: 8px;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.variable dt {
+  color: var(--text-muted);
+}
+
+.variable dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.variable[data-changed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}

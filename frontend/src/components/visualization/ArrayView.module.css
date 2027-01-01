@@ -1,0 +1,72 @@
+.figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.cells {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 48px;
+  padding: 0 8px;
+  border: 2px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 18px;
+}
+
+.cell[data-state='marked'] {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--text);
+}
+
+.cell[data-state='bug'] {
+  border-color: var(--mistake);
+  background: var(--mistake-bg);
+  color: var(--text);
+}
+
+.index {
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.pointer {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--accent-text);
+}
+
+/* Room for every pointer on one cell, so the height stays the same while stepping. */
+.pointers {
+  height: calc(var(--pointer-count) * 1.3 * 12px);
+}
+
+.caption {
+  min-height: 1lh;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-muted);
+}
