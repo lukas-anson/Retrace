@@ -47,10 +47,10 @@ it('opens the next hint', async () => {
   vi.stubGlobal('fetch', fetchStub);
 
   renderApp('/attempts/4');
-  await userEvent.click(await screen.findByRole('button', { name: 'Show hint 1: the pattern' }));
+  await userEvent.click(await screen.findByRole('button', { name: 'Next hint' }));
 
   expect(await screen.findByText('Think about the window.')).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: 'Show hint 2: the bug' })).toBeEnabled();
+  expect(screen.getByText('1 of 3 open')).toBeInTheDocument();
   expect(fetchStub).toHaveBeenLastCalledWith(
     '/api/attempts/4/hints',
     expect.objectContaining({ body: JSON.stringify({ level: 1 }) }),
@@ -100,6 +100,7 @@ it('steps through the recorded code', async () => {
     taken: null,
     returned: null,
     error: null,
+    nodes: {},
     stack: [
       {
         id: 1,
@@ -125,7 +126,7 @@ it('steps through the recorded code', async () => {
   );
 
   const { user } = renderApp('/attempts/4');
-  await user.click(await screen.findByRole('button', { name: 'Show it step by step' }));
+  await user.click(await screen.findByRole('link', { name: 'Visualize →' }));
   expect(await screen.findByText('Starts at 0.')).toBeInTheDocument();
 
   await user.click(screen.getByRole('button', { name: 'Next →' }));

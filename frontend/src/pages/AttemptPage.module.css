@@ -1,11 +1,28 @@
+.message {
+  padding: 32px;
+  color: var(--text-muted);
+}
+
+/* The page fills the window, and each side scrolls on its own. */
 .page {
-  width: 100%;
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 40px 32px;
+  height: calc(100dvh - var(--header-height));
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.work {
+  min-width: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 20px;
+  padding: 28px 32px;
+  border-right: 1px solid var(--border);
+}
+
+.work > * {
+  flex: none;
 }
 
 .heading {
@@ -32,31 +49,16 @@
   color: var(--text-muted);
 }
 
-.test {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 32px;
-  margin: 0;
-  padding: 12px 16px;
-  border-top: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 13px;
-}
+@media (max-width: 900px) {
+  .page {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
 
-.testValue {
-  display: flex;
-  gap: 10px;
-}
-
-.testValue dt {
-  color: var(--text-muted);
-}
-
-.testValue dd {
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-
-.testValue .error {
-  color: var(--mistake-text);
+  .work {
+    padding: 24px 20px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
 }

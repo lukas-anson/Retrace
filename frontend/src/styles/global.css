@@ -18,6 +18,7 @@
   --accent-text: #9db8ff;
   --accent-hover: #c6d6ff;
   --accent-bg: #1e2a44;
+  --accent-panel: #161d2c;
   --accent-border: #33405e;
   --focus-faint: #3d4a68;
   --mistake: #f5a524;
@@ -25,6 +26,8 @@
   --mistake-row: #1d1913;
   --mistake-text: #ffd9a0;
   --mistake-border: #5c4416;
+
+  --header-height: 60px;
 
   --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;

@@ -6,10 +6,10 @@
 
 .header {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 28px;
-  padding: 12px 24px;
+  height: var(--header-height);
+  padding: 0 24px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -23,4 +23,18 @@
 
 .logo {
   flex: none;
+}
+
+.navLink {
+  padding: 7px 12px;
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.navLink[aria-current='page'] {
+  background: var(--panel-raised);
+  color: var(--text);
+  font-weight: 500;
 }

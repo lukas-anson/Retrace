@@ -75,3 +75,28 @@ def test_recording_stops_an_infinite_loop():
 
     assert not recording.is_complete
     assert len(recording.steps) == 500
+
+
+def test_recording_follows_tree_nodes():
+    code = """\
+class Solution:
+    def prune(self, root: Optional[TreeNode]) -> Optional[TreeNode]:
+        root.left = None
+        return root
+"""
+
+    recording = record_code(code, "root = [2, 2, 3, null, 4]")
+
+    start, *_, end = recording.steps
+    assert start.nodes["node 2"].links == {"left": "node 2 #2", "right": "node 3"}
+    assert start.nodes["node 2 #2"].links == {"left": None, "right": "node 4"}
+    assert end.nodes["node 2"].links == {"left": None, "right": "node 3"}
+    assert end.returned.text == "node 2"
+    assert run_code(code, "root = [2, 2, 3, null, 4]").output == "[2, null, 3]"
+
+
+def test_recording_stops_endless_recursion():
+    recording = record_code(solution("return self.solve(n)"), "1")
+
+    assert not recording.is_complete
+    assert len(recording.steps[-1].stack) == 50

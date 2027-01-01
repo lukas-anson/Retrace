@@ -28,6 +28,26 @@ const highlightField = StateField.define<DecorationSet>({
   provide: (field) => EditorView.decorations.from(field),
 });
 
+/** Scrolls only the code. CodeMirror's own scrollIntoView would move the whole page too. */
+function showLine(view: EditorView, line: number) {
+  if (line > view.state.doc.lines) return;
+  // Waits for CodeMirror to measure, because until then its line heights are only estimates.
+  view.requestMeasure({
+    key: showLine,
+    read: () => {
+      const block = view.lineBlockAt(view.state.doc.line(line).from);
+      const top = block.top + view.documentPadding.top;
+      const bottom = top + block.height;
+      const { scrollTop, clientHeight } = view.scrollDOM;
+      const isVisible = top >= scrollTop && bottom <= scrollTop + clientHeight;
+      return isVisible ? scrollTop : top - clientHeight / 2;
+    },
+    write: (scrollTop) => {
+      view.scrollDOM.scrollTop = scrollTop;
+    },
+  });
+}
+
 interface CodeViewProps {
   code: string;
   highlightedLine?: number;
@@ -45,7 +65,9 @@ export function CodeView({ code, highlightedLine, tone = 'current' }: CodeViewPr
   useSyncedDoc(view, code);
 
   useEffect(() => {
-    view?.dispatch({ effects: setHighlight.of({ line: highlightedLine, tone }) });
+    if (!view) return;
+    view.dispatch({ effects: setHighlight.of({ line: highlightedLine, tone }) });
+    if (highlightedLine !== undefined) showLine(view, highlightedLine);
   }, [view, code, highlightedLine, tone]);
 
   return <div ref={containerRef} className={styles.code} />;

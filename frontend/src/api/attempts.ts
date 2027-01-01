@@ -75,6 +75,11 @@ export interface Call {
   variables: Record<string, Variable>;
 }
 
+export interface TreeNode {
+  value: string;
+  links: Record<string, string | null>;
+}
+
 export interface Step {
   event: 'call' | 'line' | 'return' | 'error';
   line: number;
@@ -82,6 +87,7 @@ export interface Step {
   returned: Variable | null;
   error: string | null;
   stack: Call[];
+  nodes: Record<string, TreeNode>;
 }
 
 export interface Structure {

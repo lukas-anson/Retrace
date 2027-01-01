@@ -1,0 +1,189 @@
+.message {
+  padding: 32px;
+  color: var(--text-muted);
+}
+
+/* The page fills the window, so stepping never changes its height. */
+.page {
+  height: calc(100dvh - var(--header-height));
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px 32px 28px;
+}
+
+.breadcrumb {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.breadcrumb a {
+  text-decoration: none;
+}
+
+.heading {
+  margin: 2px 0 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.status {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.status p {
+  margin: 0 0 12px;
+}
+
+.retry {
+  min-height: 40px;
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(340px, 460px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.side {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  flex: 0 1 auto;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.stage {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel-sunken);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.explanation {
+  padding: 20px 28px 0;
+}
+
+.testInput {
+  margin: 0 0 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.testInput span {
+  color: var(--text);
+}
+
+.bugLabel {
+  margin: 0;
+  color: var(--mistake);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* visibility keeps its space, so the note doesn't move on the bug step. */
+.bugLabel[data-visible='false'] {
+  visibility: hidden;
+}
+
+.note {
+  /* A fixed height, so a long note scrolls instead of moving the drawing. */
+  height: 3lh;
+  max-width: 75ch;
+  overflow-y: auto;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.explanation[data-bug='true'] .note {
+  color: var(--mistake-text);
+}
+
+.drawing {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  padding: 20px;
+}
+
+/* Centring with margins keeps the top of a tall drawing reachable. */
+.drawing > * {
+  margin: auto;
+}
+
+.aside {
+  margin: 0;
+  padding: 0 20px 14px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* One column: the drawing goes first, above the code. */
+@media (max-width: 900px) {
+  .page {
+    height: auto;
+    padding: 20px;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .stage {
+    order: -1;
+    height: 560px;
+  }
+
+  .explanation {
+    padding: 16px 20px 0;
+  }
+
+  .note {
+    height: 5lh;
+    font-size: 16px;
+  }
+}
