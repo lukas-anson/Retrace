@@ -35,10 +35,13 @@
 
 * {
   box-sizing: border-box;
+  scrollbar-width: thin;
 }
 
 body {
   margin: 0;
+  /* Inherited, so every scrolling area gets a slim thumb with no track behind it. */
+  scrollbar-color: var(--border-control) transparent;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
