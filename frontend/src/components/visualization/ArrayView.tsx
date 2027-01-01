@@ -1,22 +1,18 @@
 import type { CSSProperties } from 'react';
-import type { Step, Structure } from '../../api/attempts';
+import type { Step } from '../../api/attempts';
 import styles from './ArrayView.module.css';
 import { findVariable, formatValue } from './values';
+import type { ViewProps } from './viewProps';
 
 const MAX_CELLS = 100;
-
-interface ArrayViewProps {
-  structure: Structure;
-  step: Step;
-  isBug: boolean;
-}
 
 function readIndex(step: Step, name: string): number | null {
   const value = findVariable(step, name)?.value;
   return typeof value === 'number' ? value : null;
 }
 
-export function ArrayView({ structure, step, isBug }: ArrayViewProps) {
+export function ArrayView({ structure, steps, index: stepIndex, isBug }: ViewProps) {
+  const step = steps[stepIndex];
   const { source, current, window } = structure;
   const value = source === null ? undefined : findVariable(step, source)?.value;
   const items = typeof value === 'string' ? Array.from(value) : Array.isArray(value) ? value.map(formatValue) : null;

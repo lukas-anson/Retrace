@@ -1,6 +1,6 @@
 # How visualizations are built
 
-> **Status:** built for arrays, strings and trees. Code that uses other structures can be stepped through, but isn't drawn yet. The separate call tree and the other views below are still the design, and some field names in the app differ from these examples. For now, recursion is shown on the tree itself: which nodes have a call waiting, and what each finished call returned.
+> **Status:** built for arrays, strings, grids, trees, linked lists and graphs. This page is the original design, so some field names in the app differ from these examples. The separate call tree was not built: recursion is shown on the structure itself, by marking which nodes have a call waiting and what each finished call returned.
 
 Retrace lets you step through your own failing code and see what it does to a tree, graph, grid, list or array. Recursive tree and graph traversal matters most, because that is where reading code alone falls short.
 

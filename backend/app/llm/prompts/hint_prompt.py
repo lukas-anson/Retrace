@@ -49,6 +49,18 @@ or not at all
 - logic_error: none of the above, and a condition, loop, recursive call or return does \
 the wrong thing, such as a reversed check or leaving too early
 
+Then judge how close the student was, in two separate parts:
+- approach, the idea, as if it were coded perfectly:
+  - wrong: it cannot solve the problem
+  - partial: part of it is right, but a key piece of the idea is missing
+  - slow: it gives right answers but is too slow. Use it only with too_slow
+  - right: it solves the problem
+- code, how well the code carries out that idea:
+  - mostly_wrong: most of it would have to be rewritten
+  - several_fixes: two or more separate places need to change
+  - one_fix: one place needs to change
+  - correct: it does exactly what the idea needs
+
 All three hints must be about the same mistake: the one in your analysis. The student \
 opens them one at a time, so each must make sense without the later ones.
 
@@ -60,6 +72,8 @@ Reply with only a JSON object, with no code fence and no other text:
 {
   "analysis": "your trace and the root cause, in at most three sentences",
   "mistake_type": "one of the types above",
+  "approach": "wrong, partial, slow or right",
+  "code": "mostly_wrong, several_fixes, one_fix or correct",
   "hints": ["level 1 hint", "level 2 hint", "level 3 hint"]
 }
 If mistake_type is none, use every hint to say you found no mistake on this test.

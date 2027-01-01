@@ -57,9 +57,10 @@ export function CoachPanel({
           <span className="visually-hidden">
             {hints.length} of {HINT_NAMES.length} open
           </span>
-          {hasMoreHints && (
-            <button type="button" className={styles.nextHint} disabled={isOpeningHint} onClick={onOpenNextHint}>
-              {isOpeningHint ? 'Reading your code…' : 'Next hint'}
+          {hints.length > 0 && hasMoreHints && (
+            // The first hint's call saved all three, so the rest open at once. A loading state would only flicker.
+            <button type="button" className={styles.nextHint} onClick={onOpenNextHint}>
+              Next hint
             </button>
           )}
         </div>
@@ -67,9 +68,19 @@ export function CoachPanel({
 
       <div className={styles.thread}>
         {hints.length === 0 && (
-          <p className={styles.empty}>
-            Open a hint when you’re stuck. The first one is only about the pattern, and each one after it says more.
-          </p>
+          <div className={styles.start}>
+            <h3 className={styles.startHeading}>Stuck? Open a hint.</h3>
+            <p className={styles.startText}>There are three, and each one tells you more than the last.</p>
+            <ol className={styles.hintList}>
+              {HINT_NAMES.map((name) => (
+                <li key={name}>{name}</li>
+              ))}
+            </ol>
+            <button type="button" className={styles.firstHint} disabled={isOpeningHint} onClick={onOpenNextHint}>
+              {isOpeningHint && <span className="spinner" aria-hidden="true" />}
+              {isOpeningHint ? 'Reading your code…' : 'Show the first hint'}
+            </button>
+          </div>
         )}
         {hints.map((hint, index) => (
           <div key={HINT_NAMES[index]} className={styles.hint}>

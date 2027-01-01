@@ -15,10 +15,12 @@ uv run black .                         # format
 - `app/db.py`: the engine, the `Base` class for models and `SessionDep`, which gives a route its database session. Routes commit explicitly.
 - `app/main.py`: the app, its routers and a health check that queries the database.
 - `app/routers/`: the API routes, one file per resource. `hints.py` diagnoses an attempt once, saves the result and sends only the hints that have been opened. `chat.py` streams the coach's reply, then saves both messages. `visualizations.py` records the code, has Claude plan the visualization once, and saves both.
+- `app/visualization_builds.py`: the builds in progress, so two requests for one attempt share the same build.
+- `app/closeness.py`: turns Claude's labels for the approach and the code into a score.
 - `app/llm/`: the calls to Claude, their prompts and the schemas for their replies.
 - `evals/`: checks that score the prompts with real calls to Claude. For example, `uv run python -m evals.check_chat` tries to make the coach leak.
 - `app/sandbox.py`: runs submitted code in a locked-down container and returns its output or error, or a recording of every step.
-- `sandbox/`: the image for that container. Rebuild it after changing any file in it: `docker build -t retrace-runner sandbox`.
+- `sandbox/`: the image for that container. `conversion.py` turns LeetCode inputs such as `[1,2,3]` into trees, linked lists and graphs, and answers back into lists. Rebuild it after changing any file in it: `docker build -t retrace-runner sandbox`.
 - `migrations/`: Alembic.
 
 ## Changing the database

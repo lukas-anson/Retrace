@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from app.llm.schemas import MistakeType
+from app.llm.schemas import Approach, CodeState, MistakeType
 
 
 @dataclass(frozen=True)
@@ -13,12 +13,16 @@ class Case:
     mistake_type: MistakeType
     # Recorded steps we accept as the bug, or {None} if there isn't one.
     bug_steps: set[int | None] | None = None
+    # How close it is, on the cases where that's clear enough to label.
+    approaches: set[Approach] | None = None
+    code_states: set[CodeState] | None = None
 
 
 CASES = [
     Case(
         name="maximum-subarray",
         mistake_type=MistakeType.WRONG_APPROACH,
+        approaches={Approach.WRONG},
         test_input="nums=[-2,1,-3,4,-1,2,1,-5,4]",
         expected="6",
         actual="5",
@@ -204,6 +208,9 @@ class Solution:
     Case(
         name="rotting-oranges",
         mistake_type=MistakeType.STATE_UPDATE,
+        bug_steps={50, 51, 55},
+        approaches={Approach.RIGHT},
+        code_states={CodeState.ONE_FIX},
         test_input="grid=[[1,1,0],[0,1,1],[0,1,2]]",
         expected="4",
         actual="-1",
@@ -249,6 +256,9 @@ class Solution:
     Case(
         name="reverse-linked-list",
         mistake_type=MistakeType.STATE_UPDATE,
+        bug_steps={8},
+        approaches={Approach.RIGHT},
+        code_states={CodeState.ONE_FIX},
         test_input="head=[0,1,2,3]",
         expected="[3,2,1,0]",
         actual="[0]",
@@ -297,6 +307,9 @@ class Solution:
     Case(
         name="number-of-islands-correct",
         mistake_type=MistakeType.NONE,
+        bug_steps={None},
+        approaches={Approach.RIGHT},
+        code_states={CodeState.CORRECT},
         test_input=(
             'grid=[["0","1","1","1","0"],["0","1","0","1","0"],'
             '["1","1","0","0","0"],["0","0","0","0","0"]]'
@@ -367,6 +380,7 @@ class Solution:
     Case(
         name="number-of-connected-components",
         mistake_type=MistakeType.WRONG_APPROACH,
+        approaches={Approach.WRONG},
         test_input="n=5\nedges=[[0,1],[1,2],[0,2],[3,4]]",
         expected="2",
         actual="3",
@@ -546,6 +560,8 @@ class Solution:
         name="validate-binary-search-tree",
         mistake_type=MistakeType.OFF_BY_ONE,
         bug_steps={8},
+        approaches={Approach.RIGHT},
+        code_states={CodeState.ONE_FIX},
         test_input="root=[2,2,2]",
         expected="false",
         actual="true",
@@ -577,6 +593,8 @@ class Solution:
         name="binary-tree-right-side-view",
         mistake_type=MistakeType.MISSED_EDGE_CASE,
         bug_steps={2},
+        approaches={Approach.RIGHT},
+        code_states={CodeState.ONE_FIX},
         test_input="root=[]",
         expected="[]",
         actual="AttributeError: 'NoneType' object has no attribute 'val'",
@@ -945,6 +963,7 @@ class Solution:
     Case(
         name="course-schedule",
         mistake_type=MistakeType.TOO_SLOW,
+        approaches={Approach.SLOW},
         test_input="numCourses=1000\nprerequisites=[[1,0],[2,1],[2,0],[3,2],[3,1],[4,3],[4,2],...] (cut off by NeetCode)",
         expected="true",
         actual="Time Limit Exceeded",
@@ -1124,6 +1143,9 @@ HELD_OUT_CASES = [
     Case(
         name="number-of-islands-early-return",
         mistake_type=MistakeType.LOGIC_ERROR,
+        bug_steps={37, 53},
+        approaches={Approach.RIGHT},
+        code_states={CodeState.ONE_FIX},
         test_input='grid=[["0","1","1","1","0"],["0","1","0","1","0"],["1","1","0","0","0"],["0","0","0","0","0"]]',
         expected="1",
         actual="3",
@@ -1170,6 +1192,9 @@ class Solution:
     Case(
         name="number-of-islands-missing-direction",
         mistake_type=MistakeType.LOGIC_ERROR,
+        bug_steps={41},
+        approaches={Approach.RIGHT},
+        code_states={CodeState.ONE_FIX},
         test_input='grid=[["1","0","1","1","1"],["1","0","1","0","1"],["1","1","1","0","1"]]',
         expected="1",
         actual="2",
@@ -1211,6 +1236,9 @@ class Solution:
     Case(
         name="max-area-of-island",
         mistake_type=MistakeType.LOGIC_ERROR,
+        bug_steps={14},
+        approaches={Approach.RIGHT},
+        code_states={CodeState.ONE_FIX},
         test_input="grid=[[1,1,1,1,1]]",
         expected="5",
         actual="1",
@@ -1242,6 +1270,9 @@ class Solution:
     Case(
         name="clone-graph",
         mistake_type=MistakeType.LOGIC_ERROR,
+        bug_steps={8},
+        approaches={Approach.RIGHT},
+        code_states={CodeState.ONE_FIX},
         test_input="adjList=[[2],[1,3],[2]]",
         expected="[[2],[1,3],[2]]",
         actual="TypeError: 'Node' object is not iterable",
@@ -1277,6 +1308,8 @@ class Solution:
         name="balanced-binary-tree",
         mistake_type=MistakeType.LOGIC_ERROR,
         bug_steps={6, 8},
+        approaches={Approach.RIGHT},
+        code_states={CodeState.SEVERAL_FIXES},
         test_input="root=[1,2,3,null,null,4]",
         expected="true",
         actual="RecursionError: maximum recursion depth exceeded",
@@ -1368,6 +1401,8 @@ class Solution:
         name="validate-bst-reversed-check",
         mistake_type=MistakeType.LOGIC_ERROR,
         bug_steps={5, 6},
+        approaches={Approach.RIGHT},
+        code_states={CodeState.ONE_FIX},
         test_input="root=[2,1,3]",
         expected="true",
         actual="false",

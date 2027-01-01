@@ -25,7 +25,7 @@ export function useAttempt(id: string) {
   }, [id]);
 
   const openNextHint = async () => {
-    if (!attempt) return;
+    if (!attempt || isOpeningHint) return;
 
     setIsOpeningHint(true);
     setHasHintError(false);

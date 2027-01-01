@@ -19,6 +19,7 @@ class Call(BaseModel):
 class Node(BaseModel):
     value: str
     # The names of the nodes it points to, such as {"left": "node 9", "right": None}.
+    # A graph node has one link per neighbor, such as "neighbors[0]".
     links: dict[str, str | None]
 
 
@@ -31,7 +32,7 @@ class Step(BaseModel):
     error: str | None
     # Every call still running, oldest first.
     stack: list[Call]
-    # Every tree node by name, as it was at this step.
+    # Every tree, list or graph node by name, as it was at this step.
     nodes: dict[str, Node] = {}
 
 

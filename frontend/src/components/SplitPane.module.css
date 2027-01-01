@@ -1,0 +1,45 @@
+/* The minimum widths win over the dragged size, so neither panel can be squeezed until it breaks. */
+.layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(300px, var(--left-size)) 24px minmax(400px, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.divider {
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  cursor: col-resize;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.divider::before {
+  content: '';
+  width: 4px;
+  height: 48px;
+  border-radius: 2px;
+  background: var(--border-control);
+}
+
+.divider:hover::before,
+.divider:active::before {
+  height: 88px;
+  background: var(--accent);
+}
+
+/* One column has nothing to resize. */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 24px;
+  }
+
+  .divider {
+    display: none;
+  }
+}

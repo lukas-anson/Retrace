@@ -1,58 +1,47 @@
 .panel {
-  background: var(--panel);
-  border: 1px solid var(--border-strong);
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 4px 12px;
-  min-height: 44px;
-  padding: 8px 16px;
-  border-bottom: 1px solid var(--border);
-}
-
-.heading {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.visualize {
-  padding: 4px 0;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.locked {
-  font-size: 13px;
-  color: var(--text-muted);
+  gap: 8px 20px;
+  padding: 8px 8px 8px 16px;
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
 }
 
 .values {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: 8px 20px;
+  flex: 1 1 260px;
+  min-width: 0;
+  /* Room for a few lines. A long input scrolls instead of pushing the code down. */
+  max-height: 84px;
+  overflow-y: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
   margin: 0;
-  padding: 14px 16px;
   font-family: var(--font-mono);
   font-size: 13px;
 }
 
-.values dt {
+.value {
+  min-width: 0;
+  display: flex;
+  gap: 8px;
+}
+
+.value dt {
+  flex: none;
   color: var(--text-muted);
 }
 
-.values dd {
+.value dd {
+  min-width: 0;
   margin: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-.values .error {
+.value .actual {
   color: var(--mistake-text);
 }

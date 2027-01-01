@@ -36,6 +36,8 @@ async def open_hint(
         )
         attempt.analysis = diagnosis.analysis
         attempt.mistake_type = diagnosis.mistake_type
+        attempt.approach = diagnosis.approach
+        attempt.code_state = diagnosis.code
         attempt.hints = list(diagnosis.hints)
 
     attempt.opened_level = max(attempt.opened_level, request.level)

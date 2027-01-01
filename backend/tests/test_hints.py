@@ -5,12 +5,8 @@ from pydantic import ValidationError
 
 from app.llm import hints
 
-VALID_REPLY = (
-    '{"analysis": "a", "mistake_type": "state_update", "hints": ["1", "2", "3"]}'
-)
-INVALID_REPLY = (
-    '{"analysis": "a", "mistake_type": "boundary error", "hints": ["1", "2", "3"]}'
-)
+VALID_REPLY = '{"analysis": "a", "mistake_type": "state_update", "approach": "right", "code": "one_fix", "hints": ["1", "2", "3"]}'
+INVALID_REPLY = '{"analysis": "a", "mistake_type": "boundary error", "approach": "right", "code": "one_fix", "hints": ["1", "2", "3"]}'
 
 
 def diagnose_with_replies(monkeypatch, replies):

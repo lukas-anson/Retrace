@@ -1,8 +1,11 @@
+import asyncio
+
 import pytest
 
+from app import visualization_builds
 from app.llm import visualization
-from app.llm.schemas import Diagnosis, KeyStep, LineNote, Structure, VisualizationPlan
-from app.routers import hints
+from app.llm.schemas import KeyStep, LineNote, Structure, VisualizationPlan
+from app.visualization_builds import join_build
 
 CODE = """\
 class Solution:
@@ -41,14 +44,10 @@ def prompts(monkeypatch):
     prompts = []
     replies = [make_plan("Now {missing}."), make_plan("Now {result}.")]
 
-    async def fake_diagnose(*args):
-        return Diagnosis(analysis="", mistake_type="state_update", hints=("", "", ""))
-
     async def fake_ask_claude(prompt, options):
         prompts.append(prompt)
         return replies[len(prompts) - 1].model_dump_json()
 
-    monkeypatch.setattr(hints, "diagnose", fake_diagnose)
     monkeypatch.setattr(visualization, "ask_claude", fake_ask_claude)
     return prompts
 
@@ -60,8 +59,7 @@ def attempt_url(client):
 
 
 def test_a_checked_plan_explains_every_step_and_is_saved(client, prompts, attempt_url):
-    for level in (1, 2):
-        client.post(f"{attempt_url}/hints", json={"level": level})
+    assert client.get(attempt_url).json()["visualization_status"] == "none"
 
     response = client.post(f"{attempt_url}/visualization")
 
@@ -77,12 +75,24 @@ def test_a_checked_plan_explains_every_step_and_is_saved(client, prompts, attemp
     ]
     assert "secret analysis" not in response.text
     assert client.post(f"{attempt_url}/visualization").json() == response.json()
+    assert client.get(attempt_url).json()["visualization_status"] == "ready"
     assert len(prompts) == 2
     assert "the note for line 5 can't use {missing}" in prompts[1]
 
 
-def test_it_stays_locked_until_the_second_hint(client, prompts, attempt_url):
-    client.post(f"{attempt_url}/hints", json={"level": 1})
+def test_requests_for_the_same_attempt_share_one_build(monkeypatch):
+    started = []
 
-    assert client.post(f"{attempt_url}/visualization").status_code == 409
-    assert prompts == []
+    async def fake_build(*details):
+        started.append(details)
+        await asyncio.sleep(0)
+        return "recording", "plan"
+
+    async def ask_twice():
+        return await asyncio.gather(*(join_build(1, "code") for _ in range(2)))
+
+    monkeypatch.setattr(visualization_builds, "build", fake_build)
+
+    assert asyncio.run(ask_twice()) == [("recording", "plan")] * 2
+    assert started == [("code",)]
+    assert not visualization_builds.is_building(1)
