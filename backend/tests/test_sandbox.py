@@ -1,5 +1,5 @@
 from app import sandbox
-from app.sandbox import run_code
+from app.sandbox import record_code, run_code
 
 
 def solution(body: str) -> str:
@@ -29,3 +29,49 @@ def test_code_cannot_reach_the_network():
 
     assert result.output is None
     assert "Network unreachable" in result.error
+
+
+def test_input_can_have_one_argument_per_line():
+    code = "class Solution:\n    def add(self, a, b):\n        return a + b"
+
+    assert run_code(code, "a=[1]\nb=[2]").output == "[1, 2]"
+
+
+def test_recording_keeps_each_line_and_its_variables():
+    code = """\
+class Solution:
+    def total(self, nums):
+        total = 0
+        for num in nums:
+            total += num
+        return total
+"""
+
+    recording = record_code(code, "nums = [5, 7]")
+
+    lines = [step for step in recording.steps if step.event == "line"]
+    assert [(step.line, step.taken) for step in lines] == [
+        (3, None),
+        (4, True),
+        (5, None),
+        (4, True),
+        (5, None),
+        (4, False),
+    ]
+    totals = [step.stack[-1].variables["total"].text for step in lines]
+    assert totals == ["0", "0", "5", "5", "12", "12"]
+    assert recording.steps[-1].returned.text == "12"
+
+
+def test_recording_ends_where_the_code_crashed():
+    recording = record_code(solution("return n[3]"), "[1]")
+
+    assert recording.steps[-1].event == "error"
+    assert recording.steps[-1].error == "IndexError: list index out of range"
+
+
+def test_recording_stops_an_infinite_loop():
+    recording = record_code(solution("while True: n += 1"), "1")
+
+    assert not recording.is_complete
+    assert len(recording.steps) == 500

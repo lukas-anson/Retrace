@@ -11,6 +11,8 @@ class Case:
     expected: str
     actual: str
     mistake_type: MistakeType
+    # Recorded steps we accept as the bug, or {None} if there isn't one.
+    bug_steps: set[int | None] | None = None
 
 
 CASES = [
@@ -81,6 +83,7 @@ class Solution:
     Case(
         name="valid-anagram",
         mistake_type=MistakeType.WRONG_DATA_STRUCTURE,
+        bug_steps={3, 4},
         test_input='s="bbcc"\nt="ccbc"',
         expected="false",
         actual="true",
@@ -103,6 +106,7 @@ class Solution:
     Case(
         name="longest-palindromic-substring",
         mistake_type=MistakeType.OFF_BY_ONE,
+        bug_steps={72},
         test_input='s="ababd"',
         expected='"aba"',
         actual='"abab"',
@@ -141,6 +145,7 @@ class Solution:
     Case(
         name="insert-interval",
         mistake_type=MistakeType.OFF_BY_ONE,
+        bug_steps={19, 20},
         test_input="intervals=[[1,2],[3,5],[6,7],[8,10],[12,16]]\nnewInterval=[4,8]",
         expected="[[1,2],[3,10],[12,16]]",
         actual="[[1,2],[3,8],[8,10],[12,16]]",
@@ -169,6 +174,7 @@ class Solution:
     Case(
         name="house-robber-ii",
         mistake_type=MistakeType.MISSED_EDGE_CASE,
+        bug_steps={3},
         test_input="nums=[1]",
         expected="1",
         actual="0",
@@ -339,6 +345,7 @@ class Solution:
     Case(
         name="jump-game",
         mistake_type=MistakeType.WRONG_APPROACH,
+        bug_steps={5},
         test_input="nums=[2,5,0,0]",
         expected="true",
         actual="false",
@@ -412,6 +419,7 @@ class Solution:
     Case(
         name="two-sum-sorted",
         mistake_type=MistakeType.WRONG_DATA_STRUCTURE,
+        bug_steps={2},
         test_input="nums=[3,2,3]\ntarget=6",
         expected="[0,2]",
         actual="[1,2]",
@@ -507,6 +515,7 @@ class Solution:
     Case(
         name="house-robber-ii-slice",
         mistake_type=MistakeType.OFF_BY_ONE,
+        bug_steps={35},
         test_input="nums=[1,2,3,1]",
         expected="4",
         actual="3",
@@ -683,6 +692,7 @@ class Solution:
     Case(
         name="three-sum-duplicates",
         mistake_type=MistakeType.MISSED_EDGE_CASE,
+        bug_steps={26},
         test_input="nums=[0,0,0,0]",
         expected="[[0,0,0]]",
         actual="[[0,0,0],[0,0,0]]",
@@ -717,6 +727,7 @@ class Solution:
     Case(
         name="valid-parentheses",
         mistake_type=MistakeType.MISSED_EDGE_CASE,
+        bug_steps={8},
         test_input='s="]"',
         expected="false",
         actual="IndexError: list index out of range",
@@ -815,6 +826,7 @@ class Solution:
     Case(
         name="maximum-product-subarray",
         mistake_type=MistakeType.STATE_UPDATE,
+        bug_steps={19},
         test_input="nums=[2,4,-3,5]",
         expected="8",
         actual="5",
@@ -837,6 +849,7 @@ class Solution:
     Case(
         name="merge-intervals",
         mistake_type=MistakeType.STATE_UPDATE,
+        bug_steps={9},
         test_input="intervals=[[1,4],[2,3]]",
         expected="[[1,4]]",
         actual="[[1,3]]",
@@ -1042,6 +1055,7 @@ class Solution:
     Case(
         name="trapping-rain-water-correct",
         mistake_type=MistakeType.NONE,
+        bug_steps={None},
         test_input="height=[0,2,0,3,1,0,1,3,2,1]",
         expected="9",
         actual="9",
@@ -1078,6 +1092,7 @@ class Solution:
     Case(
         name="word-break-correct",
         mistake_type=MistakeType.NONE,
+        bug_steps={None},
         test_input='s="cars"\nwordDict=["car","ca","rs"]',
         expected="true",
         actual="true",
@@ -1294,6 +1309,7 @@ class Solution:
     Case(
         name="house-robber-wrong-direction",
         mistake_type=MistakeType.LOGIC_ERROR,
+        bug_steps={7},
         test_input="nums=[1,1,3,3]",
         expected="4",
         actual="IndexError: list index out of range",
@@ -1320,6 +1336,7 @@ class Solution:
     Case(
         name="house-robber-reversed-check",
         mistake_type=MistakeType.LOGIC_ERROR,
+        bug_steps={6, 7},
         test_input="nums=[1,1,3,3]",
         expected="4",
         actual="-1",
@@ -1376,6 +1393,7 @@ class Solution:
     Case(
         name="sliding-window-maximum-index",
         mistake_type=MistakeType.LOGIC_ERROR,
+        bug_steps={12, 13},
         test_input="nums=[7,2,4]\nk=2",
         expected="[7,4]",
         actual="[2,4]",
@@ -1418,6 +1436,7 @@ class Solution:
     Case(
         name="three-sum-early-break",
         mistake_type=MistakeType.LOGIC_ERROR,
+        bug_steps={15},
         test_input="nums=[-2,0,1,1,2]",
         expected="[[-2,0,2],[-2,1,1]]",
         actual="[[-2,0,2]]",

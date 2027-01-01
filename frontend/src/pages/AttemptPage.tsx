@@ -3,6 +3,7 @@ import { useAttempt } from '../api/useAttempt';
 import { ChatPanel } from '../components/ChatPanel';
 import { CodeView } from '../components/CodeView';
 import { HintPanel } from '../components/HintPanel';
+import { VisualizationPanel } from '../components/visualization/VisualizationPanel';
 import styles from './AttemptPage.module.css';
 
 export function AttemptPage() {
@@ -55,6 +56,10 @@ export function AttemptPage() {
           hasError={hasHintError}
           onOpenNext={openNextHint}
         />
+      )}
+
+      {attempt.opened_hints.length >= 2 && (
+        <VisualizationPanel key={`visualization-${attempt.id}`} attemptId={attempt.id} code={attempt.code} />
       )}
 
       {attempt.opened_hints.length > 0 && (

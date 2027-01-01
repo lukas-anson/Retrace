@@ -1,3 +1,13 @@
 .code :global(.cm-editor) {
   overflow-x: auto;
 }
+
+.current {
+  background: var(--accent-bg);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.bug {
+  background: var(--mistake-bg);
+  box-shadow: inset 3px 0 0 var(--mistake);
+}

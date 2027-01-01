@@ -1,6 +1,6 @@
 # How visualizations are built
 
-> **Status:** designed and prototyped, not yet built into the app. The prototype code isn't in this repo.
+> **Status:** built for arrays and strings. Code that uses other structures can be stepped through, but isn't drawn yet. The object heap, call tree and other views below are still the design, and some field names in the app differ from these examples.
 
 Retrace lets you step through your own failing code and see what it does to a tree, graph, grid, list or array. Recursive tree and graph traversal matters most, because that is where reading code alone falls short.
 
@@ -125,7 +125,6 @@ The problems were Validate BST, Diameter of Binary Tree, Level Order Traversal, 
 - **Large call trees are hard to read.** Number of Islands makes 24 calls on a 3×3 grid. Calls that return immediately should collapse into dots.
 - **The call stack repeats shared variables.** Each should appear once.
 - **Traces get large.** Every step stores the full state. Storing only changes would help if size becomes a problem.
-- **The code must run in a sandbox.** The prototype did not use one.
 
 ## Prior work
 

@@ -14,11 +14,11 @@ uv run black .                         # format
 - `app/config.py`: settings, read from environment variables or the root `.env`. A missing value stops the app at startup.
 - `app/db.py`: the engine, the `Base` class for models and `SessionDep`, which gives a route its database session. Routes commit explicitly.
 - `app/main.py`: the app, its routers and a health check that queries the database.
-- `app/routers/`: the API routes, one file per resource. `hints.py` diagnoses an attempt once, saves the result and sends only the hints that have been opened. `chat.py` streams the coach's reply, then saves both messages.
+- `app/routers/`: the API routes, one file per resource. `hints.py` diagnoses an attempt once, saves the result and sends only the hints that have been opened. `chat.py` streams the coach's reply, then saves both messages. `visualizations.py` records the code, has Claude plan the visualization once, and saves both.
 - `app/llm/`: the calls to Claude, their prompts and the schemas for their replies.
 - `evals/`: checks that score the prompts with real calls to Claude. For example, `uv run python -m evals.check_chat` tries to make the coach leak.
-- `app/sandbox.py`: runs submitted code in a locked-down container and returns its output or error.
-- `sandbox/`: the image for that container. Rebuild it after changing `runner.py`: `docker build -t retrace-runner sandbox`.
+- `app/sandbox.py`: runs submitted code in a locked-down container and returns its output or error, or a recording of every step.
+- `sandbox/`: the image for that container. Rebuild it after changing `runner.py` or `recorder.py`: `docker build -t retrace-runner sandbox`.
 - `migrations/`: Alembic.
 
 ## Changing the database

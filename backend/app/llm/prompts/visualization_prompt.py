@@ -1,3 +1,5 @@
+from app.recording import Recording, Step
+
 SYSTEM_PROMPT = """\
 You plan a step-by-step visualization of a student's Python code running on one \
 test. Our program already ran the code, recorded every step, and will draw it. You \
@@ -9,13 +11,14 @@ structure: the main data structure to draw.
   - graph: linked nodes with neighbors, or an adjacency dict
   - grid: a 2D list
   - linked_list: nodes with next
-  - array: a list or string walked by index
+  - array: a list, string or tuple, never a set or dict
   - none: the recursion itself is the whole story
 - source: the variable holding it. For nodes, use the entry node. For a graph \
 stored as a dict, use the dict. Null when view is none.
 - current: the variables that say where the code is now. One node variable, \
-[row, column] for a grid, or the index variables for an array. A linked list may \
-have several.
+[row, column] for a grid, or the index variables for an array. A variable holding \
+an item, like num in `for num in nums`, is not an index. Use [] when there is no \
+index variable. A linked list may have several.
 - visited: the variable recording finished or seen items, or null.
 - frontier: the queue or explicit stack of items waiting, or null.
 - window: [left, right] index variables when an array has a window, else [].
@@ -36,7 +39,8 @@ key_steps: the 3 to 6 steps that matter most for understanding, each with a note
 about that exact moment using real values from the trace. Include the first base \
 case reached and the first time two results are combined, when there are any.
 
-bug_step: if the result is wrong, the first step where the code does the wrong \
+bug_step: a step number only, with no note. If the result is wrong, the first \
+step where the code does the wrong \
 thing, not where the wrong answer appears. Include that step in key_steps, and say \
 what goes wrong and why, but never how to fix it. If the result is correct, null.
 
@@ -64,6 +68,46 @@ below are only an example of the format:
   "bug_step": null
 }
 """
+
+
+def describe_variables(recording: Recording) -> str:
+    descriptions = {}
+    for step in recording.steps:
+        call = step.stack[-1]
+        for name, variable in call.variables.items():
+            descriptions[f"{call.function}: {name} ({variable.type})"] = None
+    return "\n".join(descriptions)
+
+
+def describe_step(step: Step, previous_values: dict[str, str]) -> str:
+    call = step.stack[-1]
+    details = [f"line {step.line}"]
+    if step.event == "call":
+        details = [f"call {call.function}"]
+    if step.taken is not None:
+        details.append("went inside" if step.taken else "skipped")
+    for name, variable in call.variables.items():
+        if variable.text != previous_values.get(name):
+            details.append(f"{name} = {variable.text}")
+    if step.returned:
+        details.append(f"returned {step.returned.text}")
+    if step.error:
+        details.append(f"failed with {step.error}")
+    return ", ".join(details)
+
+
+def describe_steps(recording: Recording) -> str:
+    descriptions = []
+    values_by_call = {}
+    for number, step in enumerate(recording.steps, start=1):
+        call = step.stack[-1]
+        indent = "  " * (len(step.stack) - 1)
+        previous_values = values_by_call.get(call.id, {})
+        descriptions.append(f"{number}. {indent}{describe_step(step, previous_values)}")
+        values_by_call[call.id] = {
+            name: variable.text for name, variable in call.variables.items()
+        }
+    return "\n".join(descriptions)
 
 
 def build_user_prompt(
