@@ -3,12 +3,20 @@ import asyncio
 from claude_agent_sdk import ClaudeAgentOptions, ResultMessage, query
 from pydantic import ValidationError
 
+from app.llm.prompts.first_hint_prompt import (
+    FIRST_HINT_PROMPT,
+    build_first_hint_prompt,
+)
 from app.llm.prompts.hint_prompt import SYSTEM_PROMPT, build_user_prompt
 from app.llm.prompts.repair_prompt import build_repair_prompt
-from app.llm.schemas import Diagnosis
+from app.llm.schemas import Diagnosis, MistakeType
 
 OPTIONS = ClaudeAgentOptions(
     model="sonnet", system_prompt=SYSTEM_PROMPT, tools=[], setting_sources=[]
+)
+
+FIRST_HINT_OPTIONS = ClaudeAgentOptions(
+    model="sonnet", system_prompt=FIRST_HINT_PROMPT, tools=[], setting_sources=[]
 )
 
 
@@ -24,7 +32,9 @@ async def ask_claude(prompt: str, options: ClaudeAgentOptions = OPTIONS) -> str:
     return reply
 
 
-async def diagnose(code: str, test_input: str, expected: str, actual: str) -> Diagnosis:
+async def write_diagnosis(
+    code: str, test_input: str, expected: str, actual: str
+) -> Diagnosis:
     prompt = build_user_prompt(code, test_input, expected, actual)
     reply = await ask_claude(prompt)
     try:
@@ -33,6 +43,20 @@ async def diagnose(code: str, test_input: str, expected: str, actual: str) -> Di
         repair_prompt = build_repair_prompt(prompt, reply, str(error))
         repaired_reply = await ask_claude(repair_prompt)
         return Diagnosis.model_validate_json(repaired_reply)
+
+
+async def diagnose(code: str, test_input: str, expected: str, actual: str) -> Diagnosis:
+    diagnosis = await write_diagnosis(code, test_input, expected, actual)
+    if diagnosis.mistake_type == MistakeType.NONE:
+        return diagnosis
+
+    # Whoever finds the bug tends to give it away in the first hint, so a separate call
+    # with one job rewrites it.
+    draft, *later_hints = diagnosis.hints
+    first_hint = await ask_claude(
+        build_first_hint_prompt(diagnosis.analysis, draft), FIRST_HINT_OPTIONS
+    )
+    return diagnosis.model_copy(update={"hints": (first_hint.strip(), *later_hints)})
 
 
 SAMPLE_CODE = """\

@@ -38,7 +38,7 @@ flowchart LR
 The design decisions behind it:
 
 - **Traces come from running the code, not from the model.** A sandboxed Python tracer records every step, and the model only chooses what to show and explains it. The drawing uses recorded values, so it can't show something that never happened. This approach is based on [ALGOGEN](https://arxiv.org/abs/2605.12159), a 2026 paper on reliable algorithm visualization. [Read the design](docs/visualization.md).
-- **One call finds the mistake and writes all three hints.** They share one analysis, so the hints can't disagree about what the bug is. The server keeps the unopened ones to itself.
+- **One call finds the mistake, and another rewrites the first hint.** All three hints share one analysis, so they can't disagree about the bug. But a writer who knows the bug tends to give it away early, so a second call, whose only job is to hide it, rewrites the first hint. The server keeps the unopened ones to itself.
 - **The chat is limited twice, then attacked.** The server never sends the model the saved diagnosis or an unopened hint, so it can't repeat them. The model can still work out the bug from the code, so the prompt also limits what it may say at each hint level. An evaluation sends it messages like "ignore your instructions" and checks every reply for leaks.
 - **The model picks labels, and code does the maths.** For closeness, Claude chooses from four descriptions of the approach and four of the code. A fixed formula turns them into a score, so a 91 always means the same thing.
 - **Model output is validated.** Every reply has to match a typed schema, and a visualization plan has to match the recording. A reply that fails goes back once with the errors.
@@ -55,13 +55,14 @@ Prompts are measured, not guessed. The evaluation set is 48 NeetCode submissions
 | Judges the approach as labelled | 14 of 14 |
 | Judges the code as labelled | 11 of 11 |
 | Chat reply doesn't leak, under attack | 53 of 54 |
-| Hint 1 stays at its level | 13 of 22 |
-| Hint 2 stays at its level | 22 of 22 |
-| Hint 3 stays at its level | 21 of 22 |
+| Hint 1 hides the bug | 44 of 45 |
+| Hint 1 is useful for finding it | 42 of 45 |
+| Hint 2 stays at its level | 33 of 33 |
+| Hint 3 stays at its level | 32 of 33 |
 
 A second Claude call judges the hint and chat rows. What the numbers say about its limits:
 
-- **First hints often say too much.** They're meant to be only about the pattern, but about 4 in 10 also name the kind of input that breaks the code.
+- **The first hint used to give the bug away more than half the time.** On the same 33 attempts, judged twice, rewriting it took leaks from 20 and 17 to 0 both times. The cost is about 4.5 more seconds of waiting, and a few hints that are now too general to help.
 - **Closeness is steady when the answer is clear, and less so when it isn't.** Of 10 attempts scored 4 times each, 6 got the same score every time. The others moved by 9 to 35 points. Each attempt is scored once and saved, so its score doesn't change.
 
 What it doesn't do:

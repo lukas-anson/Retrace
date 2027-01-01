@@ -12,7 +12,7 @@ INVALID_REPLY = '{"analysis": "a", "mistake_type": "boundary error", "approach":
 def diagnose_with_replies(monkeypatch, replies):
     prompts = []
 
-    async def fake_ask_claude(prompt):
+    async def fake_ask_claude(prompt, options=None):
         prompts.append(prompt)
         return replies[len(prompts) - 1]
 
@@ -21,7 +21,9 @@ def diagnose_with_replies(monkeypatch, replies):
 
 
 def test_invalid_reply_is_sent_back_to_be_repaired(monkeypatch):
-    prompts, diagnose = diagnose_with_replies(monkeypatch, [INVALID_REPLY, VALID_REPLY])
+    prompts, diagnose = diagnose_with_replies(
+        monkeypatch, [INVALID_REPLY, VALID_REPLY, "rewritten"]
+    )
 
     assert diagnose().mistake_type == "state_update"
     assert INVALID_REPLY in prompts[1]
@@ -35,3 +37,9 @@ def test_second_invalid_reply_raises(monkeypatch):
     with pytest.raises(ValidationError):
         diagnose()
     assert len(prompts) == 2
+
+
+def test_only_the_first_hint_is_rewritten(monkeypatch):
+    _, diagnose = diagnose_with_replies(monkeypatch, [VALID_REPLY, "rewritten\n"])
+
+    assert diagnose().hints == ("rewritten", "2", "3")
