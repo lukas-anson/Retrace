@@ -1,7 +1,7 @@
 import re
 
 from app.llm.schemas import LineNote, VisualizationPlan
-from app.recording import Recording, Step
+from app.recording import Node, Recording, Step
 
 PLACEHOLDER = re.compile(r"\{([A-Za-z_][\w.]*)\}")
 
@@ -10,6 +10,11 @@ def choose_template(line_note: LineNote, step: Step) -> str:
     if step.taken is None:
         return line_note.note
     return (line_note.if_true if step.taken else line_note.if_false) or line_note.note
+
+
+def list_neighbors(node: Node) -> str:
+    names = [child for link, child in node.links.items() if "neighbors" in link]
+    return f"[{', '.join(str(name) for name in names)}]"
 
 
 def collect_values(step: Step) -> dict[str, str]:
@@ -21,6 +26,8 @@ def collect_values(step: Step) -> dict[str, str]:
             values[f"{name}.val"] = node.value
             for link, child in node.links.items():
                 values[f"{name}.{link}"] = child or "None"
+            if variable.type == "Node":
+                values[f"{name}.neighbors"] = list_neighbors(node)
     if step.returned:
         values["returned"] = step.returned.text
     return values

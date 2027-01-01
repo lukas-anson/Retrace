@@ -1,7 +1,7 @@
 from enum import StrEnum
-from typing import Literal
+from typing import Literal, Self
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, model_validator
 
 
 # Hint Schema
@@ -18,10 +18,47 @@ class MistakeType(StrEnum):
     NONE = "none"
 
 
+class Approach(StrEnum):
+    WRONG = "wrong"
+    PARTIAL = "partial"
+    SLOW = "slow"
+    RIGHT = "right"
+
+
+class CodeState(StrEnum):
+    MOSTLY_WRONG = "mostly_wrong"
+    SEVERAL_FIXES = "several_fixes"
+    ONE_FIX = "one_fix"
+    CORRECT = "correct"
+
+
+# The approach has to agree with the mistake. Any other type is a slip in a usable idea.
+APPROACHES_BY_MISTAKE = {
+    MistakeType.NONE: {Approach.RIGHT},
+    MistakeType.TOO_SLOW: {Approach.SLOW},
+    MistakeType.WRONG_APPROACH: {Approach.WRONG, Approach.PARTIAL},
+}
+USABLE_APPROACHES = {Approach.PARTIAL, Approach.RIGHT}
+
+
 class Diagnosis(BaseModel):
     analysis: str
     mistake_type: MistakeType
+    approach: Approach
+    code: CodeState
     hints: tuple[str, str, str]
+
+    @model_validator(mode="after")
+    def check_scores_match_the_mistake(self) -> Self:
+        allowed = APPROACHES_BY_MISTAKE.get(self.mistake_type, USABLE_APPROACHES)
+        if self.approach not in allowed:
+            raise ValueError(
+                f"approach can't be {self.approach} when mistake_type is "
+                f"{self.mistake_type}. Use one of: {', '.join(sorted(allowed))}"
+            )
+        if self.mistake_type == MistakeType.NONE and self.code != CodeState.CORRECT:
+            raise ValueError("code must be correct when mistake_type is none")
+        return self
 
 
 # Chat Schema

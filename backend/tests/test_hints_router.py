@@ -15,6 +15,8 @@ def diagnose_calls(monkeypatch):
         return Diagnosis(
             analysis="line 3 is wrong",
             mistake_type="missed_edge_case",
+            approach="right",
+            code="one_fix",
             hints=("pattern", "bug", "fix"),
         )
 
@@ -48,4 +50,5 @@ def test_unopened_hints_and_analysis_are_not_sent(client, diagnose_calls, attemp
 
     assert response.json()["opened_hints"] == ["pattern"]
     assert "analysis" not in response.json()
-    assert "fix" not in response.text
+    assert response.json()["closeness"]["score"] == 91
+    assert '"fix"' not in response.text

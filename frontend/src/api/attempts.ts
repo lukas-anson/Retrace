@@ -9,14 +9,33 @@ export interface NewAttempt {
   expected: string;
 }
 
+export interface Closeness {
+  /** From 0 to 100. */
+  score: number;
+  approach: 'wrong' | 'partial' | 'slow' | 'right';
+  code: 'mostly_wrong' | 'several_fixes' | 'one_fix' | 'correct';
+}
+
+export interface AttemptSummary {
+  id: number;
+  title: string;
+  test_input: string;
+  opened_level: number;
+  closeness: Closeness | null;
+  created_at: string;
+}
+
 export interface Attempt extends NewAttempt {
   id: number;
+  title: string;
   actual: string | null;
   error: string | null;
   created_at: string;
   mistake_type: string | null;
   opened_hints: string[];
   messages: ChatMessage[];
+  closeness: Closeness | null;
+  visualization_status: 'none' | 'building' | 'ready';
 }
 
 async function readAttempt(response: Response): Promise<Attempt> {
@@ -35,6 +54,12 @@ export async function createAttempt(attempt: NewAttempt): Promise<Attempt> {
 
 export async function getAttempt(id: string): Promise<Attempt> {
   return readAttempt(await fetch(`/api/attempts/${id}`));
+}
+
+export async function listAttempts(): Promise<AttemptSummary[]> {
+  const response = await fetch('/api/attempts');
+  if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+  return response.json();
 }
 
 export async function openHint(attemptId: number, level: number): Promise<Attempt> {

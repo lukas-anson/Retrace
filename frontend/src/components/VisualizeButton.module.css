@@ -1,0 +1,40 @@
+.button,
+.ready,
+.building {
+  flex: none;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 16px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button {
+  border-color: var(--accent-border);
+  background: var(--accent-panel);
+  color: var(--accent-hover);
+}
+
+.ready,
+.ready:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.building {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.start {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--mistake-text);
+}

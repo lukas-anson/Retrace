@@ -30,8 +30,10 @@
 }
 
 .status {
-  margin: 0;
+  margin: auto;
+  padding: 24px;
   color: var(--text-muted);
+  text-align: center;
 }
 
 .status p {
@@ -46,15 +48,6 @@
   background: var(--accent);
   color: var(--bg);
   font-weight: 600;
-}
-
-.layout {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: minmax(340px, 460px) minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  gap: 24px;
 }
 
 .side {
@@ -149,6 +142,11 @@
   padding: 20px;
 }
 
+.drawing > p {
+  color: var(--text-muted);
+  text-align: center;
+}
+
 /* Centring with margins keeps the top of a tall drawing reachable. */
 .drawing > * {
   margin: auto;
@@ -166,11 +164,6 @@
   .page {
     height: auto;
     padding: 20px;
-  }
-
-  .layout {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto;
   }
 
   .stage {

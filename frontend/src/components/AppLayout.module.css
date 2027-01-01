@@ -25,6 +25,11 @@
   flex: none;
 }
 
+.nav {
+  display: flex;
+  gap: 2px;
+}
+
 .navLink {
   padding: 7px 12px;
   border-radius: 6px;
@@ -37,4 +42,15 @@
   background: var(--panel-raised);
   color: var(--text);
   font-weight: 500;
+}
+
+@media (max-width: 480px) {
+  .header {
+    gap: 12px;
+    padding: 0 16px;
+  }
+
+  .navLink {
+    padding: 7px 8px;
+  }
 }

@@ -100,3 +100,41 @@ def test_recording_stops_endless_recursion():
 
     assert not recording.is_complete
     assert len(recording.steps[-1].stack) == 50
+
+
+def test_recording_follows_a_linked_list_with_a_cycle():
+    code = """\
+class Solution:
+    def second(self, head: Optional[ListNode]) -> Optional[ListNode]:
+        return head.next
+"""
+
+    recording = record_code(code, "head = [5, 6], pos = 0")
+
+    nodes = recording.steps[0].nodes
+    assert nodes["node 5"].links == {"next": "node 6"}
+    assert nodes["node 6"].links == {"next": "node 5"}
+    assert run_code(code, "head = [5, 6]").output == "[6]"
+
+
+def test_graph_nodes_are_built_from_an_adjacency_list():
+    code = """\
+class Solution:
+    def same(self, node: Optional['Node']) -> Optional['Node']:
+        return node
+"""
+
+    recording = record_code(code, "adjList = [[2], [1]]")
+
+    assert recording.steps[0].nodes["node 1"].links == {"neighbors[0]": "node 2"}
+    assert run_code(code, "adjList = [[2], [1]]").output == "[[2], [1]]"
+
+
+def test_a_function_that_changes_its_input_returns_the_input():
+    code = """\
+class Solution:
+    def reverse(self, nums: List[int]) -> None:
+        nums.reverse()
+"""
+
+    assert run_code(code, "nums = [1, 2]").output == "[2, 1]"

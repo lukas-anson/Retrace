@@ -12,6 +12,8 @@ def prompts(monkeypatch):
         return Diagnosis(
             analysis="secret analysis",
             mistake_type="missed_edge_case",
+            approach="right",
+            code="one_fix",
             hints=("pattern", "bug", "fix"),
         )
 

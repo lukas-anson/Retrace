@@ -5,6 +5,7 @@ import { renderApp } from '../test/renderApp';
 
 const ATTEMPT = {
   id: 4,
+  title: 'Longest Substring',
   code: 'return 3',
   test_input: 'abba',
   expected: '2',
@@ -13,6 +14,8 @@ const ATTEMPT = {
   mistake_type: null,
   opened_hints: [],
   messages: [],
+  closeness: null,
+  visualization_status: 'none',
   created_at: '2026-12-28T00:00:00Z',
 };
 
@@ -27,7 +30,7 @@ it('shows a saved attempt', async () => {
   renderApp('/attempts/4');
 
   expect(await screen.findByText('abba')).toBeInTheDocument();
-  expect(screen.getByText('your output')).toBeInTheDocument();
+  expect(screen.getByText('got')).toBeInTheDocument();
   expect(screen.getByLabelText('Code')).toHaveTextContent('return 3');
   expect(fetchStub).toHaveBeenCalledWith('/api/attempts/4');
 });
@@ -47,7 +50,7 @@ it('opens the next hint', async () => {
   vi.stubGlobal('fetch', fetchStub);
 
   renderApp('/attempts/4');
-  await userEvent.click(await screen.findByRole('button', { name: 'Next hint' }));
+  await userEvent.click(await screen.findByRole('button', { name: 'Show the first hint' }));
 
   expect(await screen.findByText('Think about the window.')).toBeInTheDocument();
   expect(screen.getByText('1 of 3 open')).toBeInTheDocument();
@@ -93,7 +96,7 @@ it('gives the message back when the reply breaks off', async () => {
   expect(screen.getByLabelText('Message to the coach')).toHaveValue('Where do I start?');
 });
 
-it('steps through the recorded code', async () => {
+it('builds in the background, then steps through the recorded code', async () => {
   const stepWith = (left: number, line: number) => ({
     event: 'line',
     line,
@@ -121,13 +124,21 @@ it('steps through the recorded code', async () => {
     bug_step: 3,
     is_complete: true,
   };
-  vi.stubGlobal('fetch', async (url: string) =>
-    Response.json(url.endsWith('/visualization') ? visualization : { ...ATTEMPT, opened_hints: ['one', 'two'] }),
-  );
+  let finish!: (response: Response) => void;
+  const building = new Promise<Response>((resolve) => (finish = resolve));
+  vi.stubGlobal('fetch', async (url: string) => {
+    if (url.endsWith('/visualization')) return building;
+    return Response.json(url === '/api/attempts' ? [] : ATTEMPT);
+  });
 
   const { user } = renderApp('/attempts/4');
-  await user.click(await screen.findByRole('link', { name: 'Visualize →' }));
+  await user.click(await screen.findByRole('button', { name: 'Visualize' }));
+  expect(screen.getByText('Building visualization…')).toBeInTheDocument();
+  await user.click(screen.getByRole('link', { name: 'Past attempts' }));
+  finish(Response.json(visualization));
+  await user.click(await screen.findByRole('link', { name: 'Watch it run' }));
   expect(await screen.findByText('Starts at 0.')).toBeInTheDocument();
+  expect(screen.queryByText(/is ready to watch/)).not.toBeInTheDocument();
 
   await user.click(screen.getByRole('button', { name: 'Next →' }));
   expect(screen.getByText('Left moves to 1.')).toBeInTheDocument();

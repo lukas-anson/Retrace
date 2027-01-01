@@ -3,6 +3,7 @@ import { Decoration, EditorView, type DecorationSet } from '@codemirror/view';
 import { useEffect } from 'react';
 import { pythonBase } from './code/pythonSetup';
 import { useEditorView, useSyncedDoc } from './code/useEditorView';
+import { wrapLines } from './code/wrapLines';
 import styles from './CodeView.module.css';
 
 interface Highlight {
@@ -57,6 +58,7 @@ interface CodeViewProps {
 export function CodeView({ code, highlightedLine, tone = 'current' }: CodeViewProps) {
   const { containerRef, view } = useEditorView(code, () => [
     pythonBase,
+    wrapLines,
     highlightField,
     EditorState.readOnly.of(true),
     EditorView.editable.of(false),

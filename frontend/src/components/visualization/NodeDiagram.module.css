@@ -16,19 +16,20 @@
   display: flex;
 }
 
-.tree {
+.diagram {
   max-width: 100%;
   max-height: 100%;
   margin: auto;
   font-family: var(--font-mono);
 }
 
-.tree text {
+.diagram text {
   text-anchor: middle;
   dominant-baseline: central;
 }
 
 .edge {
+  fill: none;
   stroke: var(--border-control);
   stroke-width: 2;
 }
@@ -44,34 +45,48 @@
   font-size: 17px;
 }
 
-.node[data-state='current'] circle {
+.copyNumber {
+  fill: var(--text-muted);
+  font-size: 9px;
+}
+
+/* An outline in the background color keeps labels readable where a link passes behind them. */
+.pointer,
+.count,
+.result {
+  paint-order: stroke;
+  stroke: var(--panel);
+  stroke-width: 5px;
+}
+
+.node[data-mark='current'] circle {
   fill: var(--accent-bg);
   stroke: var(--accent);
   stroke-width: 3;
 }
 
-.node[data-state='bug'] circle {
+.node[data-mark='bug'] circle {
   fill: var(--mistake-bg);
   stroke: var(--mistake);
   stroke-width: 3;
 }
 
-.node[data-state='waiting'] circle {
+.node[data-mark='waiting'] circle {
   stroke: var(--accent);
   stroke-dasharray: 5 4;
 }
 
-.node[data-state='queued'] circle {
+.node[data-mark='queued'] circle {
   stroke: var(--text-muted);
   stroke-dasharray: 2 4;
 }
 
-.node[data-state='done'] circle {
+.node[data-mark='done'] circle {
   fill: var(--panel-raised);
   stroke: var(--accent-border);
 }
 
-.node[data-state='done'] .value {
+.node[data-mark='done'] .value {
   fill: var(--text-muted);
 }
 
@@ -90,11 +105,11 @@
   font-weight: 500;
 }
 
-.node[data-state='bug'] .pointer {
+.node[data-mark='bug'] .pointer {
   fill: var(--mistake-text);
 }
 
-.tree .count {
+.diagram .count {
   fill: var(--accent-text);
   text-anchor: start;
 }
@@ -115,45 +130,6 @@
   color: var(--mistake-text);
 }
 
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px 18px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-.legend li {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.legend li::before {
-  content: '';
-  width: 13px;
-  height: 13px;
-  border: 2px solid var(--accent);
-  border-radius: 50%;
-}
-
-.legend li[data-state='current']::before {
-  background: var(--accent-bg);
-}
-
-.legend li[data-state='waiting']::before {
-  border-style: dashed;
-}
-
-.legend li[data-state='queued']::before {
-  border: 2px dotted var(--text-muted);
-}
-
-.legend li[data-state='done']::before {
-  border-color: var(--accent-border);
-  background: var(--panel-raised);
+.arrowhead {
+  fill: var(--text-muted);
 }

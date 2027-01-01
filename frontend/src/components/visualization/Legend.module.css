@@ -1,0 +1,42 @@
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend li::before {
+  content: '';
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+
+.legend li[data-mark='current']::before {
+  background: var(--accent-bg);
+}
+
+.legend li[data-mark='waiting']::before {
+  border-style: dashed;
+}
+
+.legend li[data-mark='queued']::before {
+  border: 2px dotted var(--text-muted);
+}
+
+.legend li[data-mark='done']::before {
+  border-color: var(--accent-border);
+  background: var(--panel-raised);
+}

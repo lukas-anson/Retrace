@@ -8,7 +8,8 @@ choose what to draw and write the explanations. You never invent values.
 structure: the main data structure to draw.
 - view: one of
   - tree: nodes with left and right
-  - graph: linked nodes with neighbors, or an adjacency dict
+  - graph: linked nodes with neighbors, a dict from each node to its neighbors, or a \
+list where item i holds the neighbors of i. Never a list of edges
   - grid: a 2D list
   - linked_list: nodes with next
   - array: a list, string or tuple, never a set or dict

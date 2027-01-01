@@ -3,7 +3,8 @@ import json
 import sys
 from collections.abc import Callable
 
-from nodes import TreeNode, convert_arguments, label, list_values
+from conversion import NodeClasses, convert_arguments, list_values, read_answer
+from nodes import NODE_CLASSES, label
 from recorder import FILENAME, Recorder, StepLimitReached
 
 PRELUDE = """
@@ -13,13 +14,15 @@ from collections import *
 """
 
 
-def load_function(code: str) -> tuple[Callable, type]:
-    namespace = {"TreeNode": TreeNode}
+def load_function(code: str) -> tuple[Callable, NodeClasses]:
+    namespace = dict(NODE_CLASSES)
     exec(PRELUDE, namespace)  # noqa: S102
     exec(compile(code, FILENAME, "exec"), namespace)  # noqa: S102
 
-    node_class = namespace["TreeNode"]
-    node_class.__repr__ = label
+    # The student may have defined their own version of a node class.
+    classes = {name: namespace[name] for name in NODE_CLASSES}
+    for node_class in classes.values():
+        node_class.__repr__ = label
 
     solution = namespace.get("Solution")
     if solution is None:
@@ -32,7 +35,7 @@ def load_function(code: str) -> tuple[Callable, type]:
     if not methods:
         raise ValueError("The Solution class has no methods")
 
-    return getattr(solution(), methods[0]), node_class
+    return getattr(solution(), methods[0]), classes
 
 
 def collect(*args, **kwargs) -> list:
@@ -50,15 +53,15 @@ def parse_input(text: str) -> list:
 
 
 def load(code: str, test_input: str) -> tuple[Callable, list]:
-    function, node_class = load_function(code)
-    return function, convert_arguments(function, parse_input(test_input), node_class)
+    function, classes = load_function(code)
+    return function, convert_arguments(function, parse_input(test_input), classes)
 
 
 def run(code: str, test_input: str) -> dict[str, str | None]:
     try:
         function, arguments = load(code, test_input)
-        result = function(*arguments)
-        return {"output": json.dumps(result, default=list_values), "error": None}
+        answer = read_answer(function, function(*arguments), arguments)
+        return {"output": json.dumps(answer, default=list_values), "error": None}
     except Exception as error:  # noqa: BLE001
         return {"output": None, "error": f"{type(error).__name__}: {error}"}
 

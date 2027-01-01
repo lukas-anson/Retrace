@@ -1,5 +1,6 @@
 import { useParams } from 'react-router';
 import { useAttempt } from '../api/useAttempt';
+import { ClosenessScore } from '../components/ClosenessScore';
 import { CoachPanel } from '../components/CoachPanel';
 import { CodeView } from '../components/CodeView';
 import { TestResult } from '../components/TestResult';
@@ -14,8 +15,13 @@ export function AttemptPage() {
 
   return (
     <main className={styles.page}>
+      <title>{`${attempt.title} · Retrace`}</title>
       <div className={styles.work}>
-        <h1 className={styles.heading}>Attempt {attempt.id}</h1>
+        <div>
+          <h1 className={styles.heading}>{attempt.title}</h1>
+          {attempt.closeness && <ClosenessScore closeness={attempt.closeness} />}
+        </div>
+        <TestResult attempt={attempt} />
         <section className={styles.card} aria-label="Your code">
           <div className={styles.cardHeader}>
             <span>solution.py</span>
@@ -23,7 +29,6 @@ export function AttemptPage() {
           </div>
           <CodeView code={attempt.code} />
         </section>
-        <TestResult attempt={attempt} />
       </div>
 
       <CoachPanel

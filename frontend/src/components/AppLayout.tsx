@@ -1,5 +1,7 @@
 import { NavLink, Outlet } from 'react-router';
+import { VisualizationsProvider } from '../api/VisualizationsProvider';
 import styles from './AppLayout.module.css';
+import { ReadyNotice } from './ReadyNotice';
 
 // Lucide "history" icon (ISC licence), drawn dark on the accent square.
 function Logo() {
@@ -34,13 +36,19 @@ export function AppLayout() {
           <Logo />
           Retrace
         </div>
-        <nav aria-label="Main">
+        <nav aria-label="Main" className={styles.nav}>
           <NavLink to="/" end className={styles.navLink}>
             New attempt
           </NavLink>
+          <NavLink to="/attempts" end className={styles.navLink}>
+            Past attempts
+          </NavLink>
         </nav>
       </header>
-      <Outlet />
+      <VisualizationsProvider>
+        <Outlet />
+        <ReadyNotice />
+      </VisualizationsProvider>
     </div>
   );
 }

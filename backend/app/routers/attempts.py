@@ -1,8 +1,11 @@
 from datetime import datetime
+from typing import Literal
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict
+from sqlalchemy import select
 
+from app.closeness import Closeness
 from app.db import SessionDep
 from app.llm.schemas import ChatMessage, MistakeType
 from app.models import Attempt
@@ -21,6 +24,7 @@ class AttemptResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+    title: str
     code: str
     test_input: str
     expected: str
@@ -28,8 +32,27 @@ class AttemptResponse(BaseModel):
     error: str | None
     mistake_type: MistakeType | None
     opened_hints: list[str]
+    closeness: Closeness | None
     messages: list[ChatMessage]
+    visualization_status: Literal["none", "building", "ready"]
     created_at: datetime
+
+
+class AttemptSummary(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    title: str
+    test_input: str
+    opened_level: int
+    closeness: Closeness | None
+    created_at: datetime
+
+
+@router.get("/attempts")
+def list_attempts(session: SessionDep) -> list[AttemptSummary]:
+    attempts = session.scalars(select(Attempt).order_by(Attempt.id.desc()))
+    return [AttemptSummary.model_validate(attempt) for attempt in attempts]
 
 
 @router.post("/attempts", status_code=201)
