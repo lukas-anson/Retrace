@@ -12,6 +12,7 @@ export function formatValue(value: unknown): string {
   if (typeof value === 'string') return `'${value}'`;
   if (Array.isArray(value)) return `[${value.map(formatValue).join(', ')}]`;
   if (typeof value === 'object') {
+    if ('node' in value) return String(value.node);
     if ('text' in value) return String(value.text);
     if ('entries' in value && Array.isArray(value.entries)) {
       return `{${value.entries.map(([key, item]) => `${formatValue(key)}: ${formatValue(item)}`).join(', ')}}`;

@@ -14,7 +14,7 @@ Reading the solution to a problem you failed feels like learning, but the same m
 - **Give hints one level at a time:** the pattern, then the bug, then the fix in words. A chat answers your questions without going past the hints you've opened.
 - **Replay your code step by step** on a failing test, with the call stack and data structures drawn beside the line that's running.
 
-> **Status:** in active development. The app is being built one working feature at a time. Today it runs a failed attempt in a sandbox, finds the mistake with Claude, opens three hints in order, answers questions in a streaming chat and replays code that uses arrays or strings step by step. Evaluations score the hints, check the chat for leaks and test whether a visualization marks the right step as the bug. The screenshots show the interface design. See the [roadmap](#roadmap).
+> **Status:** in active development. The app is being built one working feature at a time. Today it runs a failed attempt in a sandbox, finds the mistake with Claude, opens three hints in order, answers questions in a streaming chat and replays code that uses arrays, strings or trees step by step. Evaluations score the hints, check the chat for leaks and test whether a visualization marks the right step as the bug. The screenshots show the interface design. See the [roadmap](#roadmap).
 
 ## The design
 
@@ -61,8 +61,8 @@ The design decisions behind it:
 - [x] Run the submitted code in a sandbox
 - [x] Hints in the app, one level at a time
 - [x] Coach chat that stays within the opened hints
-- [x] Step-by-step visualizations for arrays and strings
-- [ ] Visualizations for trees, then grids, linked lists and graphs
+- [x] Step-by-step visualizations for arrays, strings and trees
+- [ ] Visualizations for grids, linked lists and graphs
 - [ ] Closeness scores
 
 ## Run it locally

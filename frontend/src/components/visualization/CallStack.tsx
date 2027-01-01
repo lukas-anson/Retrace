@@ -12,21 +12,24 @@ export function CallStack({ step, previousStep }: CallStackProps) {
   const previousCall = previousStep?.stack.find((call) => call.id === running.id);
 
   return (
-    <div className={styles.stack}>
-      <section className={styles.running} aria-label="Running function">
+    <section className={styles.stack} aria-labelledby="stack-heading">
+      <h2 id="stack-heading" className={styles.heading}>
+        Call stack · newest on top
+      </h2>
+      <div className={styles.running}>
         <div className={styles.header}>
           <span className={styles.function}>{running.function}</span>
           <span>{step.returned ? `returns ${step.returned.text}` : `line ${step.line}`}</span>
         </div>
         <Variables call={running} previousCall={previousCall} />
-      </section>
+      </div>
       {waiting.map((call) => (
         <div key={call.id} className={styles.waiting}>
           <span className={styles.function}>{call.function}</span>
           <span>waiting on line {call.line}</span>
         </div>
       ))}
-    </div>
+    </section>
   );
 }
 

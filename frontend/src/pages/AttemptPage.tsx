@@ -1,70 +1,40 @@
 import { useParams } from 'react-router';
 import { useAttempt } from '../api/useAttempt';
-import { ChatPanel } from '../components/ChatPanel';
+import { CoachPanel } from '../components/CoachPanel';
 import { CodeView } from '../components/CodeView';
-import { HintPanel } from '../components/HintPanel';
-import { VisualizationPanel } from '../components/visualization/VisualizationPanel';
+import { TestResult } from '../components/TestResult';
 import styles from './AttemptPage.module.css';
 
 export function AttemptPage() {
   const { attemptId = '' } = useParams();
   const { attempt, hasError, isOpeningHint, hasHintError, openNextHint } = useAttempt(attemptId);
 
-  if (hasError) return <main className={styles.page}>Couldn’t load this attempt.</main>;
-  if (!attempt) return <main className={styles.page} aria-busy="true" />;
-
-  const hasRun = attempt.actual !== null || attempt.error !== null;
+  if (hasError) return <main className={styles.message}>Couldn’t load this attempt.</main>;
+  if (!attempt) return <main className={styles.message} aria-busy="true" />;
 
   return (
     <main className={styles.page}>
-      <h1 className={styles.heading}>Attempt {attempt.id}</h1>
-
-      <section className={styles.card}>
-        <div className={styles.cardHeader}>
-          <span>solution.py</span>
-          <span>Python 3</span>
-        </div>
-        <CodeView code={attempt.code} />
-        <dl className={styles.test}>
-          <div className={styles.testValue}>
-            <dt>input</dt>
-            <dd>{attempt.test_input}</dd>
+      <div className={styles.work}>
+        <h1 className={styles.heading}>Attempt {attempt.id}</h1>
+        <section className={styles.card} aria-label="Your code">
+          <div className={styles.cardHeader}>
+            <span>solution.py</span>
+            <span>Python 3</span>
           </div>
-          <div className={styles.testValue}>
-            <dt>expected</dt>
-            <dd>{attempt.expected}</dd>
-          </div>
-          {attempt.actual !== null && (
-            <div className={styles.testValue}>
-              <dt>your output</dt>
-              <dd>{attempt.actual}</dd>
-            </div>
-          )}
-          {attempt.error !== null && (
-            <div className={styles.testValue}>
-              <dt>error</dt>
-              <dd className={styles.error}>{attempt.error}</dd>
-            </div>
-          )}
-        </dl>
-      </section>
+          <CodeView code={attempt.code} />
+        </section>
+        <TestResult attempt={attempt} />
+      </div>
 
-      {hasRun && (
-        <HintPanel
-          hints={attempt.opened_hints}
-          isOpening={isOpeningHint}
-          hasError={hasHintError}
-          onOpenNext={openNextHint}
-        />
-      )}
-
-      {attempt.opened_hints.length >= 2 && (
-        <VisualizationPanel key={`visualization-${attempt.id}`} attemptId={attempt.id} code={attempt.code} />
-      )}
-
-      {attempt.opened_hints.length > 0 && (
-        <ChatPanel key={attempt.id} attemptId={attempt.id} savedMessages={attempt.messages} />
-      )}
+      <CoachPanel
+        key={attempt.id}
+        attemptId={attempt.id}
+        hints={attempt.opened_hints}
+        savedMessages={attempt.messages}
+        isOpeningHint={isOpeningHint}
+        hasHintError={hasHintError}
+        onOpenNextHint={openNextHint}
+      />
     </main>
   );
 }

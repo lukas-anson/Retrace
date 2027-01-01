@@ -545,6 +545,7 @@ class Solution:
     Case(
         name="validate-binary-search-tree",
         mistake_type=MistakeType.OFF_BY_ONE,
+        bug_steps={8},
         test_input="root=[2,2,2]",
         expected="false",
         actual="true",
@@ -575,6 +576,7 @@ class Solution:
     Case(
         name="binary-tree-right-side-view",
         mistake_type=MistakeType.MISSED_EDGE_CASE,
+        bug_steps={2},
         test_input="root=[]",
         expected="[]",
         actual="AttributeError: 'NoneType' object has no attribute 'val'",
@@ -763,6 +765,7 @@ class Solution:
     Case(
         name="same-tree",
         mistake_type=MistakeType.MISSED_EDGE_CASE,
+        bug_steps={10, 11},
         test_input="p=[4,7]\nq=[4,null,7]",
         expected="false",
         actual="true",
@@ -1273,6 +1276,7 @@ class Solution:
     Case(
         name="balanced-binary-tree",
         mistake_type=MistakeType.LOGIC_ERROR,
+        bug_steps={6, 8},
         test_input="root=[1,2,3,null,null,4]",
         expected="true",
         actual="RecursionError: maximum recursion depth exceeded",
@@ -1363,6 +1367,7 @@ class Solution:
     Case(
         name="validate-bst-reversed-check",
         mistake_type=MistakeType.LOGIC_ERROR,
+        bug_steps={5, 6},
         test_input="root=[2,1,3]",
         expected="true",
         actual="false",

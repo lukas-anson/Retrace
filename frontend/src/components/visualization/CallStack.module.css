@@ -1,18 +1,30 @@
-/* A fixed height, so new variables and nested calls scroll instead of moving the page. */
+/* Takes the space left under the code, and scrolls when there are many calls. */
 .stack {
-  height: 200px;
+  flex: 1 1 0;
+  min-height: 190px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 12px;
-  border-top: 1px solid var(--border);
   font-family: var(--font-mono);
   font-size: 13px;
 }
 
+.stack > * {
+  flex: none;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
 .running {
   padding: 10px 12px;
+  background: var(--accent-panel);
   border: 1px solid var(--accent-border);
   border-radius: 8px;
 }
@@ -52,8 +64,9 @@
   display: flex;
   gap: 8px;
   padding: 3px 8px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: 6px;
+  background: var(--panel);
 }
 
 .variable dt {

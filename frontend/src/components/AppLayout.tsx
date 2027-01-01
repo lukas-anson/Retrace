@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router';
+import { NavLink, Outlet } from 'react-router';
 import styles from './AppLayout.module.css';
 
 // Lucide "history" icon (ISC licence), drawn dark on the accent square.
@@ -34,6 +34,11 @@ export function AppLayout() {
           <Logo />
           Retrace
         </div>
+        <nav aria-label="Main">
+          <NavLink to="/" end className={styles.navLink}>
+            New attempt
+          </NavLink>
+        </nav>
       </header>
       <Outlet />
     </div>

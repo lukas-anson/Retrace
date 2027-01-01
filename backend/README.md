@@ -18,7 +18,7 @@ uv run black .                         # format
 - `app/llm/`: the calls to Claude, their prompts and the schemas for their replies.
 - `evals/`: checks that score the prompts with real calls to Claude. For example, `uv run python -m evals.check_chat` tries to make the coach leak.
 - `app/sandbox.py`: runs submitted code in a locked-down container and returns its output or error, or a recording of every step.
-- `sandbox/`: the image for that container. Rebuild it after changing `runner.py` or `recorder.py`: `docker build -t retrace-runner sandbox`.
+- `sandbox/`: the image for that container. Rebuild it after changing any file in it: `docker build -t retrace-runner sandbox`.
 - `migrations/`: Alembic.
 
 ## Changing the database

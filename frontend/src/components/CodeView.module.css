@@ -1,5 +1,15 @@
+.code {
+  min-height: 0;
+  display: flex;
+}
+
 .code :global(.cm-editor) {
-  overflow-x: auto;
+  flex: 1;
+  min-width: 0;
+}
+
+.code :global(.cm-scroller) {
+  overflow: auto;
 }
 
 .current {

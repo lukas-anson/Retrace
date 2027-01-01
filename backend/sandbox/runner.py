@@ -3,6 +3,7 @@ import json
 import sys
 from collections.abc import Callable
 
+from nodes import TreeNode, convert_arguments, label, list_values
 from recorder import FILENAME, Recorder, StepLimitReached
 
 PRELUDE = """
@@ -12,10 +13,13 @@ from collections import *
 """
 
 
-def load_function(code: str) -> Callable:
-    namespace = {}
+def load_function(code: str) -> tuple[Callable, type]:
+    namespace = {"TreeNode": TreeNode}
     exec(PRELUDE, namespace)  # noqa: S102
     exec(compile(code, FILENAME, "exec"), namespace)  # noqa: S102
+
+    node_class = namespace["TreeNode"]
+    node_class.__repr__ = label
 
     solution = namespace.get("Solution")
     if solution is None:
@@ -28,7 +32,7 @@ def load_function(code: str) -> Callable:
     if not methods:
         raise ValueError("The Solution class has no methods")
 
-    return getattr(solution(), methods[0])
+    return getattr(solution(), methods[0]), node_class
 
 
 def collect(*args, **kwargs) -> list:
@@ -45,11 +49,16 @@ def parse_input(text: str) -> list:
         return eval(f"collect({arguments})", names)
 
 
+def load(code: str, test_input: str) -> tuple[Callable, list]:
+    function, node_class = load_function(code)
+    return function, convert_arguments(function, parse_input(test_input), node_class)
+
+
 def run(code: str, test_input: str) -> dict[str, str | None]:
     try:
-        function = load_function(code)
-        result = function(*parse_input(test_input))
-        return {"output": json.dumps(result), "error": None}
+        function, arguments = load(code, test_input)
+        result = function(*arguments)
+        return {"output": json.dumps(result, default=list_values), "error": None}
     except Exception as error:  # noqa: BLE001
         return {"output": None, "error": f"{type(error).__name__}: {error}"}
 
@@ -58,7 +67,7 @@ def record(code: str, test_input: str) -> dict[str, list | bool]:
     recorder = Recorder(code)
     is_complete = True
     try:
-        recorder.run(load_function(code), parse_input(test_input))
+        recorder.run(*load(code, test_input))
     except StepLimitReached:
         is_complete = False
     except Exception as error:  # noqa: BLE001

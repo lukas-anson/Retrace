@@ -30,6 +30,16 @@ export function StepControls({
           <span>
             Step {stepNumber} of {stepCount}
           </span>
+          <span aria-hidden="true" className={styles.timeline}>
+            {Array.from({ length: stepCount }, (_, index) => (
+              <span
+                key={index}
+                className={styles.tick}
+                data-bug={index + 1 === bugStep}
+                data-position={index + 1 === stepNumber ? 'current' : index + 1 < stepNumber ? 'past' : 'future'}
+              />
+            ))}
+          </span>
           <input
             type="range"
             min={1}

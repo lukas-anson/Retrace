@@ -1,0 +1,180 @@
+.panel {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel-sunken);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-height: 64px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.heading {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ladder {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.rung {
+  width: 22px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border-strong);
+}
+
+.rung[data-open='true'] {
+  background: var(--accent);
+}
+
+.nextHint {
+  min-height: 34px;
+  margin-left: 6px;
+  padding: 4px 14px;
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  background: var(--accent-panel);
+  color: var(--accent-hover);
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+
+/* Positioned so the visually hidden labels scroll with it, instead of stretching the page. */
+.thread {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 24px;
+}
+
+.empty {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.hint {
+  padding: 12px 14px;
+  border: 1px solid var(--accent-border);
+  border-radius: 10px;
+  background: var(--accent-panel);
+}
+
+.hintLabel {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--accent-text);
+}
+
+.hintText {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.messages {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  list-style: none;
+}
+
+.student,
+.coach {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.student {
+  align-self: flex-end;
+  max-width: 80%;
+  padding: 9px 13px;
+  border-radius: 10px 10px 2px 10px;
+  background: var(--accent-bg);
+}
+
+.coach {
+  align-self: flex-start;
+  max-width: 92%;
+}
+
+.code {
+  padding: 1px 5px;
+  background: var(--panel-raised);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.thinking {
+  color: var(--text-muted);
+}
+
+.composer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 24px 18px;
+  border-top: 1px solid var(--border);
+}
+
+.composerRow {
+  display: flex;
+  gap: 8px;
+}
+
+.draft {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 14px;
+  background: var(--panel);
+  border: 1px solid var(--border-control);
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+}
+
+.send {
+  min-height: 44px;
+  padding: 8px 20px;
+  background: var(--accent);
+  border: 0;
+  border-radius: 8px;
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.caption {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.error {
+  margin: 0;
+  color: var(--mistake-text);
+}

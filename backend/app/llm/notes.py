@@ -12,17 +12,27 @@ def choose_template(line_note: LineNote, step: Step) -> str:
     return (line_note.if_true if step.taken else line_note.if_false) or line_note.note
 
 
-def find_unknown_names(template: str, step: Step) -> list[str]:
-    known = {*step.stack[-1].variables}
+def collect_values(step: Step) -> dict[str, str]:
+    """Everything a note can mention at this step, such as left, node.val or returned."""
+    values = {}
+    for name, variable in step.stack[-1].variables.items():
+        values[name] = variable.text
+        if node := step.nodes.get(variable.text):
+            values[f"{name}.val"] = node.value
+            for link, child in node.links.items():
+                values[f"{name}.{link}"] = child or "None"
     if step.returned:
-        known.add("returned")
-    return [name for name in PLACEHOLDER.findall(template) if name not in known]
+        values["returned"] = step.returned.text
+    return values
+
+
+def find_unknown_names(template: str, step: Step) -> list[str]:
+    values = collect_values(step)
+    return [name for name in PLACEHOLDER.findall(template) if name not in values]
 
 
 def fill(template: str, step: Step) -> str:
-    values = {name: item.text for name, item in step.stack[-1].variables.items()}
-    if step.returned:
-        values["returned"] = step.returned.text
+    values = collect_values(step)
     return PLACEHOLDER.sub(lambda match: values[match.group(1)], template)
 
 
